@@ -1,0 +1,227 @@
+<style>
+.ff-wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:8px 0}
+.ff-box{flex:1;min-width:210px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--paper);font-size:.9rem}
+.ff-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;font-size:.82rem;margin-right:4px}
+.ff-pill--fwd{background:var(--blue-100);color:var(--blue-800)}
+.ff-pill--bwd{background:var(--orange-100);color:var(--orange-700)}
+.ff-pill--cut{background:var(--ok-bg);color:var(--ok)}
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Slayt 72–81 · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-allslides.pdf" target="_blank" rel="noopener noreferrer">İngilizce slaytlar (PDF) ↗</a></span>
+  </div>
+  <h1>Akış Ağları, Artık Graf ve Max-Flow Min-Cut (Ford-Fulkerson)</h1>
+  <p class="lead">Kapasite ve akış korunumu kuralları, artık graf ($N_f$) kurma, artırıcı yol ile Ford-Fulkerson güncellemesi, Min-Cut ile maksimallik ispatı ve konferans/eşleştirme modellemesi.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="akis-agi-tanimi" data-min="5">
+  <h2>Akış Ağı (Flow Network) ve Kesit (Cut)</h2>
+  <p>Bir <strong>akış ağı</strong> $N = (V, E, c)$, bir <strong>kaynak (source) $s$</strong>, bir <strong>hedef (sink) $t$</strong> ve her yönlü kenar için pozitif bir <strong>kapasite $c(u, v) \ge 0$</strong> içeren yönlü graftır. Bir $f: E \to \mathbb{R}_{\ge 0}$ fonksiyonunun geçerli bir <strong>akış (flow)</strong> olması için iki kural şarttır (Slayt 72–73):</p>
+  <ol>
+    <li><strong>Kapasite kısıtı:</strong> Her kenar için $0 \le f(u, v) \le c(u, v)$.</li>
+    <li><strong>Akış korunumu (Conservation law):</strong> $s$ ve $t$ dışındaki her ara düğüm $v$ için giren akış toplamı çıkan akış toplamına eşittir: $\sum_u f(u, v) = \sum_w f(v, w)$.</li>
+  </ol>
+  <p>Akışın toplam değeri $F(N)$, kaynaktan çıkan net akıştır: $F(N) = \sum_v f(s, v) - \sum_v f(v, s)$.</p>
+
+  <div class="box box--rule"><span class="box__label">Kesit (s–t Cut) ve Üst Sınır (Slayt 74–75)</span>
+    <p>$V = P \cup \bar{P}$ ($s \in P, t \in \bar{P}$) bölümlemesine bir <strong>kesit (cut)</strong> denir. Kesitin kapasitesi yalnızca $P$'den $\bar{P}$'ye <strong>ileri giden</strong> kenarların kapasiteleri toplamıdır: $c(P, \bar{P}) = \sum_{u \in P, v \in \bar{P}} c(u, v)$.</p>
+    <p>Herhangi bir geçerli akış $f$ ve herhangi bir kesit $(P, \bar{P})$ için daima:</p>
+    $$F(N) \le c(P, \bar{P})$$
+    <p><em>Not:</em> $\bar{P}$'den $P$'ye geri dönen kenarlar kesit kapasitesine <strong>eklenmez</strong>!</p>
+  </div>
+  <div class="box box--intuition"><span class="box__label">Sezgi</span><p>Kaynaktan hedefe giden her yol bir kesiti en az bir kez geçer. Geri dönüşleri çıkarınca kesitten geçen net miktar, kaynağın gönderdiği toplam akışa eşittir.</p></div>
+</section>
+
+<section class="lsec" id="artik-graf-ford-fulkerson" data-min="7">
+  <h2>Artık Graf ($N_f$), Artırıcı Yol ve Max-Flow Min-Cut</h2>
+  <p>Mevcut bir akış $f$ verildiğinde bunu artırıp artıramayacağımızı görmek için <strong>artık graf (residual network) $N_f$</strong> kurulur (Slayt 78–80):</p>
+  <ul>
+    <li><strong>İleri kenar (forward edge):</strong> $c(u, v) - f(u, v) &gt; 0$ ise $u \to v$ yönünde kalan boş kapasite $c_f(u, v) = c(u, v) - f(u, v)$ ile çizilir.</li>
+    <li><strong>Geri kenar (backward edge):</strong> $f(u, v) &gt; 0$ ise $v \to u$ yönünde iptal edilebilecek akış miktarı $c_f(v, u) = f(u, v)$ ile çizilir!</li>
+  </ul>
+
+  <div class="box box--trap"><span class="box__label">Sınavda en sık yapılan hata · Geri kenarları unutmak!</span>
+    <p>Geri kenar (backward edge), daha önce yanlışlıkla gönderdiğin akışı <em>geri çekip başka bir yola yönlendirmene</em> izin verir! Geri kenarları çizmezsen gerçek artırıcı yolu (augmenting path) kaçırabilirsin. 2024 Final P1 ve 2025 Vize P7'de tam olarak hem artık graf hem de son kesit ispatı istenir!</p>
+  </div>
+
+  <div class="box box--rule"><span class="box__label">Teorem · Max-Flow Min-Cut (Ford-Fulkerson)</span>
+    <p>Aşağıdaki üç ifade birbirine denktir:</p>
+    <ol>
+      <li>$f$ bir <strong>maksimum akıştır (maximum flow)</strong>.</li>
+      <li>Artık graf $N_f$'de $s$'ten $t$'ye hiçbir <strong>artırıcı yol (augmenting path)</strong> yoktur.</li>
+      <li>$F(N) = c(P, \bar{P})$ eşitliğini sağlayan bir kesit vardır — bu kesit, son artık grafta $s$'ten ulaşılabilen tüm düğümler kümesi $P$ alınarak doğrudan bulunur!</li>
+    </ol>
+  </div>
+
+  <p>Aşağıdaki canlı adımlayıcı, 6 düğümlü bir ağda gerçek Ford-Fulkerson adımlarını (artırıcı yol → darboğaz kapasite $\Delta$ → geri kenarlı güncelleme → Min-Cut maksimallik kanıtı) çalıştırır:</p>
+  <div id="ff-stepper"></div>
+
+  <div data-exam-ref="fin-2024-p1"></div>
+  <div class="box box--example"><span class="box__label">Örnek</span><p>Kapasitesi 7 olan tek yönlü bir kenarda 5 birim akış varsa ileri yönde 2 birim daha gönderebilir veya ters yönde en fazla 5 birimi geri alabilirsin.</p></div>
+</section>
+
+<section class="lsec" id="modelleme-uygulamalari" data-min="6">
+  <h2>Gerçek problemleri akış ağına indirgeme (Dining &amp; Marriage)</h2>
+  <p>Slayt 76–77 ve 2024 Final P2'deki gibi kısıtlı yerleştirme ve eşleştirme problemleri standart bir akış ağına dönüştürülerek çözülür:</p>
+  <ul>
+    <li><strong>Konferans / Yemek Oturma (Dining Problem — 2024 Final P2):</strong> Kaynak $s \to$ ülke/aile düğümleri (kapasite = kişi sayısı) $\to$ her ülke-masa çifti arasına kenar (kapasite = aynı ülkeden bir masaya oturabilecek max kişi, ör. $2$) $\to$ masa düğümleri $\to$ hedef $t$ (kapasite = masa sandalye sayısı). Geçerli bir oturma düzeni <strong>ancak ve ancak</strong> maksimum akış toplam katılımcı sayısına eşitse vardır!</li>
+    <li><strong>İki Parçalı Eşleştirme (Maximum Bipartite Matching / Marriage):</strong> $s$'ten sol kümedeki her düğüme kapasitesi $1$, uygun eşleşmeler arasına kapasitesi $1$ (veya $\infty$), sağ kümedeki her düğümden $t$'ye kapasitesi $1$ kenar konur. Tamsayılı kapasitelerle Ford-Fulkerson tamsayılı akış ürettiğinden maksimum akış = maksimum eşleştirme sayısıdır.</li>
+  </ul>
+
+  <div data-exam-ref="fin-2024-p2"></div>
+
+  <div class="quiz" id="cse222-flow-q1">
+    <p class="quiz__q">Bir akış ağında mevcut akışın değeri $11$'dir. $s \in P, t \in \bar{P}$ olan bir kesitte $P$'den $\bar{P}$'ye giden kenarların kapasiteleri toplamı $11$, $\bar{P}$'den $P$'ye geri dönen kenarların kapasiteleri toplamı $4$'tür. Bu akış maksimum mudur?</p>
+    <button class="quiz__opt" data-correct>Evet, çünkü kesit kapasitesi yalnızca $P \to \bar{P}$ kenarlarının toplamı olan $11$'dir; $F = c(P, \bar{P})$ olduğundan akış maksimumdur<span class="why">Geri dönen kenarlar kesit kapasitesine dahil edilmez! Herhangi bir akış $\le c(P,\bar{P}) = 11$ olduğundan $11$ kesinlikle maksimumdur.</span></button>
+    <button class="quiz__opt">Hayır, kesit kapasitesi $11 + 4 = 15$ olduğu için akış artırılabilir<span class="why">Kesit kapasitesi tanımında yalnızca $P$'den $\bar{P}$'ye çıkan kenarlar toplanır.</span></button>
+    <button class="quiz__opt">Hayır, net kapasite $11 - 4 = 7$ olduğundan akış geçersizdir<span class="why">Geri kenarlar kapasiteden çıkarılmaz; sıfır akışla bırakılabilirler.</span></button>
+  </div>
+
+  <div class="quiz" id="cse222-flow-q2">
+    <p class="quiz__q">Bir $u \to v$ kenarının kapasitesi $7$ ve üzerindeki mevcut akış $5$ ise, artık grafta ($N_f$) bu iki düğüm arasında hangi kenarlar yer alır?</p>
+    <button class="quiz__opt">Yalnızca $u \to v$ yönünde kapasitesi $2$ olan kenar<span class="why">Geri kenarı unuttun! $5$ birimlik akış iptal edilebileceği için $v \to u$ yönünde de kenar olmalıdır.</span></button>
+    <button class="quiz__opt" data-correct>$u \to v$ yönünde kapasitesi $2$ ve $v \to u$ yönünde kapasitesi $5$ olan iki kenar<span class="why">İleri artık kapasite $c - f = 7 - 5 = 2$, geri artık kapasite ise mevcut akış $f = 5$'tir.</span></button>
+    <button class="quiz__opt">$u \to v$ yönünde kapasitesi $5$ ve $v \to u$ yönünde kapasitesi $2$ olan iki kenar<span class="why">İleri ve geri kapasiteler yer değiştirmiş: ileri kenarda kalan boşluk ($2$), geri kenarda taşınan akış ($5$) yazılır.</span></button>
+    <button class="quiz__opt">Kenar doygun olmadığı için artık grafta yer almaz<span class="why">Yalnızca artık kapasitesi $0$ olan yönler çizilmez; burada her iki yön de pozitiftir.</span></button>
+  </div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  const pos = { s: [45, 110], a: [145, 45], b: [145, 175], c: [255, 45], d: [255, 175], t: [355, 110] };
+  const baseEdges = [
+    ["s","a",5], ["s","b",4], ["a","c",4], ["a","d",2],
+    ["b","d",5], ["c","t",3], ["d","c",2], ["d","t",4]
+  ];
+  // Build real Ford-Fulkerson execution frames
+  const cap = {}, flow = {};
+  baseEdges.forEach(([u,v,c]) => { cap[`${u}->${v}`] = c; flow[`${u}->${v}`] = 0; });
+  const nodes = Object.keys(pos);
+
+  function residualAdj() {
+    const g = {};
+    nodes.forEach(n => g[n] = []);
+    baseEdges.forEach(([u,v,c]) => {
+      const f = flow[`${u}->${v}`];
+      if (c - f > 0) g[u].push([v, c - f, "fwd", `${u}->${v}`]);
+      if (f > 0) g[v].push([u, f, "bwd", `${u}->${v}`]);
+    });
+    return g;
+  }
+
+  function findPath() {
+    const g = residualAdj();
+    const prev = { s: null };
+    const q = ["s"];
+    while (q.length) {
+      const u = q.shift();
+      if (u === "t") break;
+      for (const e of g[u]) {
+        if (!(e[0] in prev)) { prev[e[0]] = [u, e]; q.push(e[0]); }
+      }
+    }
+    if (!("t" in prev)) return { path: null, reachable: new Set(Object.keys(prev)) };
+    const path = [];
+    let cur = "t", bottle = Infinity;
+    while (cur !== "s") {
+      const [u, e] = prev[cur];
+      bottle = Math.min(bottle, e[1]);
+      path.push({ from: u, to: cur, resCap: e[1], dir: e[2], key: e[3] });
+      cur = u;
+    }
+    path.reverse();
+    return { path, bottle, reachable: new Set(Object.keys(prev)) };
+  }
+
+  const frames = [];
+  let totalFlow = 0;
+  frames.push({
+    flow: { ...flow }, path: [], totalFlow: 0, cut: null,
+    caption: "<strong>Başlangıç:</strong> Tüm kenarlarda akış $0$. Artık grafta $s$'ten $t$'ye artırıcı yol arayacağız."
+  });
+
+  let step = 0;
+  while (true) {
+    const res = findPath();
+    if (!res.path) {
+      const cutEdges = baseEdges.filter(([u,v]) => res.reachable.has(u) && !res.reachable.has(v));
+      const cutCap = cutEdges.reduce((acc, e) => acc + e[2], 0);
+      frames.push({
+        flow: { ...flow }, path: [], totalFlow, cut: res.reachable, cutEdges, cutCap,
+        caption: `<strong>Bitti (Maksimum Akış = ${totalFlow}):</strong> Artık grafta $s \\leadsto t$ yolu kalmadı! $P = \\{${[...res.reachable].join(", ")}\\}$ kesitinin kapasitesi $c(P,\\bar{P}) = ${cutCap} = F(N)$ → <strong>Max-Flow Min-Cut ispatlandı!</strong>`
+      });
+      break;
+    }
+    step++;
+    const pStr = ["s", ...res.path.map(x => x.to)].join(" → ");
+    for (const seg of res.path) {
+      if (seg.dir === "fwd") flow[seg.key] += res.bottle;
+      else flow[seg.key] -= res.bottle;
+    }
+    totalFlow += res.bottle;
+    frames.push({
+      flow: { ...flow }, path: res.path, bottle: res.bottle, totalFlow, cut: null,
+      caption: `<strong>Artırıcı Yol ${step}:</strong> <code>${pStr}</code> (darboğaz $\\Delta = +${res.bottle}$). Toplam akış: <strong>${totalFlow}</strong>.`
+    });
+  }
+
+  const el = document.getElementById("ff-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Ford-Fulkerson — Akış Güncellemesi & Min-Cut Doğrulaması",
+      frames,
+      render(f, idx, stage) {
+        const pathKeys = new Set(f.path.map(x => x.key));
+        const cutKeys = new Set((f.cutEdges || []).map(([u,v]) => `${u}->${v}`));
+        const eSvg = baseEdges.map(([u,v,c]) => {
+          const [x1,y1] = pos[u], [x2,y2] = pos[v];
+          const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+          const ux = dx / len, uy = dy / len;
+          const sx = x1 + ux * 18, sy = y1 + uy * 18, ex = x2 - ux * 20, ey = y2 - uy * 20;
+          const mx = (sx + ex) / 2, my = (sy + ey) / 2;
+          const key = `${u}->${v}`;
+          const fl = f.flow[key];
+          let stroke = "var(--ink-400)", sw = 2;
+          if (cutKeys.has(key)) { stroke = "var(--bad)"; sw = 3.6; }
+          else if (pathKeys.has(key)) { stroke = "var(--orange-600)"; sw = 3.6; }
+          else if (fl === c) { stroke = "var(--ok)"; sw = 2.8; }
+          else if (fl > 0) { stroke = "var(--blue-600)"; sw = 2.5; }
+          const ax1 = ex - ux * 8 - uy * 4.5, ay1 = ey - uy * 8 + ux * 4.5;
+          const ax2 = ex - ux * 8 + uy * 4.5, ay2 = ey - uy * 8 - ux * 4.5;
+          return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${stroke}" stroke-width="${sw}"/>` +
+            `<polygon points="${ex},${ey} ${ax1},${ay1} ${ax2},${ay2}" fill="${stroke}"/>` +
+            `<rect x="${mx-15}" y="${my-9}" width="30" height="17" rx="4" fill="var(--paper)" stroke="${stroke}" stroke-width="1"/>` +
+            `<text x="${mx}" y="${my+3.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)">${fl}/${c}</text>`;
+        }).join("");
+        const nSvg = nodes.map(n => {
+          const [x,y] = pos[n];
+          const inP = f.cut && f.cut.has(n);
+          const fill = inP ? "var(--ok-bg)" : (n === "s" || n === "t" ? "var(--blue-100)" : "var(--paper)");
+          const stroke = inP ? "var(--ok)" : (n === "s" || n === "t" ? "var(--blue-600)" : "var(--border-strong)");
+          return `<circle cx="${x}" cy="${y}" r="17" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>` +
+            `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">${n}</text>`;
+        }).join("");
+        const extra = f.cut
+          ? `<div><span class="ff-pill ff-pill--cut">Min-Cut</span> $P = \\{${[...f.cut].join(", ")}\\}$, kesit kenarları: ${f.cutEdges.map(([u,v,c]) => `<code>${u}→${v}</code>(${c})`).join(", ")}</div>`
+          : (f.path.length
+              ? `<div><span class="ff-pill ff-pill--bwd">Artırım +${f.bottle}</span> ${["s", ...f.path.map(x => x.to)].join(" → ")}</div>`
+              : `<div><span class="ff-pill ff-pill--fwd">Durum</span> Başlangıç sıfır akışı</div>`);
+        stage.innerHTML = `<div class="ff-wrap">
+          <svg viewBox="0 0 400 220" width="400" height="220" style="max-width:100%;height:auto">${eSvg}${nSvg}</svg>
+          <div class="ff-box">
+            <div><strong>Toplam Akış $F(N)$:</strong> ${f.totalFlow}</div>
+            <div style="margin-top:8px">${extra}</div>
+            <div class="src" style="margin-top:8px">Etiketler <code>akış / kapasite</code> biçimindedir. Doygun kenarlar yeşil, Min-Cut kenarları kırmızı gösterilir.</div>
+          </div>
+        </div>`;
+      }
+    });
+  }
+})();
+</script>

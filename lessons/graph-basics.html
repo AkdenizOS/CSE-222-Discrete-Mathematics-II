@@ -1,0 +1,97 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Slayt 1–14, 25–30 · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-allslides.pdf" target="_blank" rel="noopener noreferrer">İngilizce slaytlar (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-print-tr.pdf" target="_blank" rel="noopener noreferrer">Türkçe baskı (PDF) ↗</a></span>
+  </div>
+  <h1>Graf Temelleri, Dereceler, Özel Graflar ve İki Parçalı Graflar</h1>
+  <p class="lead">Bir grafın düğüm–kenar yapısı, tokalaşma lemması ($\sum d(v) = 2|E|$), tam ve $k$-düzenli graflar, iki parçalı (bipartite) test ve komşuluk matrisinin kuvvetleriyle yürüyüş sayma.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="graf-ve-derece" data-min="5">
+  <h2>Graf tanımı ve Tokalaşma Lemması (Handshaking Lemma)</h2>
+  <p>Bir <strong>graf (graph)</strong> $G = (V, E)$, sonlu bir <strong>düğüm (vertex / node)</strong> kümesi $V$ ($|V| = n$) ile bu düğümleri birbirine bağlayan <strong>kenar (edge)</strong> kümesi $E$'den ($|E| = m$) oluşur. Kendine dönen kenarı (<em>self-loop</em>) ve aynı iki düğüm arasında birden fazla kenarı (<em>multiple edges</em>) olmayan grafa <strong>basit graf (simple graph)</strong> denir.</p>
+  <p>Bir düğümün <strong>derecesi (degree)</strong> $d(v)$, o düğüme değen kenar sayısıdır. Bir <em>self-loop</em> dereceye $2$ ekler; derecesi $0$ olan düğüme <strong>izole düğüm (isolated vertex)</strong> denir.</p>
+
+  <div class="box box--rule"><span class="box__label">Temel Teorem · Tokalaşma Lemması</span>
+    <p>Her $G = (V, E)$ grafı için düğüm derecelerinin toplamı kenar sayısının iki katıdır:</p>
+    $$\sum_{v \in V} d(v) = 2|E| = 2m$$
+    <p><strong>Doğrudan sonuç (Corollary):</strong> Herhangi bir grafta <em>tek dereceli (odd degree)</em> düğümlerin sayısı her zaman <strong>çifttir</strong>. Çünkü her kenar iki uç eklediği için toplam çift olmak zorundadır.</p>
+  </div>
+
+  <div class="box box--trap"><span class="box__label">Sınav tuzağı · İmkânsız $k$-düzenli graflar</span>
+    <p>"$7$ düğümlü $3$-düzenli (3-regular) graf çiz" sorusunda hemen çizmeye çalışıp zaman kaybetme! Önce $n \cdot k$ çarpımına bak: $7 \times 3 = 21$ tek sayıdır, $2|E|$ olamaz — böyle bir graf <strong>var olamaz</strong>.</p>
+  </div>
+
+  <div data-exam-ref="mt-2025-p1"></div>
+</section>
+
+<section class="lsec" id="ozel-graflar" data-min="5">
+  <h2>Özel graflar: $K_n$, $k$-düzenli ve $K_{n_1, n_2}$</h2>
+  <p>Sınavlarda kenar sayma sorularının tamamı üç temel ailenin kapalı formüllerine dayanır:</p>
+  <ul>
+    <li><strong>Tam graf (Complete graph) $K_n$:</strong> $n$ düğüm arasındaki tüm $\binom{n}{2} = \frac{n(n-1)}{2}$ kenarı içeren basit graftır. Her düğümün derecesi $n - 1$ olduğundan $K_n$ bir $(n-1)$-düzenli graftır.</li>
+    <li><strong>$k$-düzenli graf ($k$-regular graph):</strong> Her düğümün derecesi tam olarak $k$ olan basit graftır. Kenar sayısı $m = \frac{nk}{2}$ olur (bu yüzden $n \cdot k$ çift ve $k \le n - 1$ olmalıdır).</li>
+    <li><strong>Tam iki parçalı graf (Complete bipartite graph) $K_{n_1, n_2}$:</strong> Düğümler $V = V_1 \cup V_2$ ($V_1 \cap V_2 = \emptyset$) olarak ikiye ayrılır; $V_1$'deki her düğüm $V_2$'deki her düğüme bağlanır, parça içinde kenar yoktur. Kenar sayısı $|E| = n_1 \cdot n_2$ olur.</li>
+  </ul>
+
+  <div class="box box--intuition"><span class="box__label">Sezgi · $n$ düğümlü $K_{a,b}$'de en çok kenar</span>
+    <p>$a + b = n$ sabitken $a \cdot b$ çarpımını maksimize etmek için iki parça birbirine mümkün olduğunca eşit seçilir: $a = \lfloor n/2 \rfloor$, $b = \lceil n/2 \rceil$. Örneğin $n = 13$ için $K_{6,7}$ en fazla $6 \times 7 = 42$ kenar verir. Ayrıca $K_{n_1, n_2}$ yalnızca $n_1 = n_2$ olduğunda düzenlidir ($n_1$-regular).</p>
+  </div>
+
+  <div data-exam-ref="mt-2024-p1"></div>
+  <div data-exam-ref="mt-2024-p2a"></div>
+
+  <div class="quiz" id="cse222-basics-q1">
+    <p class="quiz__q">15 düğümlü bir tam iki parçalı grafta ($K_{a,b}$, $a+b=15$) en fazla kaç kenar bulunabilir?</p>
+    <button class="quiz__opt">49<span class="why">$7 \times 7 = 49$ yalnızca 14 düğüm içindir; elimizde 15 düğüm var.</span></button>
+    <button class="quiz__opt" data-correct>56<span class="why">$a+b=15$ için çarpımı maksimize eden bölümleme $a=7, b=8$'dir: $|E| = 7 \times 8 = 56$.</span></button>
+    <button class="quiz__opt">64<span class="why">$8 \times 8 = 64$ toplam 16 düğüm gerektirir.</span></button>
+    <button class="quiz__opt">105<span class="why">$\binom{15}{2} = 105$ tam graf $K_{15}$'in kenar sayısıdır; iki parçalı olmak zorunda değildir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="iki-parcali" data-min="5">
+  <h2>İki parçalı (Bipartite) graflar ve 2-boyama testi</h2>
+  <p>Bir grafın iki parçalı olup olmadığını nasıl hızlıca anlarız? Bir düğümü <strong>Kırmızı</strong> boyayıp tüm komşularını <strong>Mavi</strong>, onların komşularını tekrar Kırmızı yaparak (BFS katmanları gibi) ilerleriz. Hiçbir kenar aynı renkte iki düğümü bağlamıyorsa graf iki parçalıdır.</p>
+
+  <div class="box box--rule"><span class="box__label">Karakterizasyon Teoremi (Slayt 25)</span>
+    <p>Bir graf $G$ <strong>ancak ve ancak tek uzunluklu bir döngü (odd cycle) içermiyorsa</strong> iki parçalıdır (bipartite).</p>
+    <p>Özellikle içinde bir üçgen ($C_3$), beşgen ($C_5$) vb. tek döngü bulduğun anda grafın iki parçalı <em>olmadığını</em> kesin olarak kanıtlamış olursun.</p>
+  </div>
+
+  <div class="box box--example"><span class="box__label">Örnek · Çift döngü vs. Tek döngü</span>
+    <ul>
+      <li>$C_4$ (4 düğümlü döngü): $v_1 \to \text{R}, v_2 \to \text{B}, v_3 \to \text{R}, v_4 \to \text{B}$. Çakışma yok → <strong>Bipartite</strong>.</li>
+      <li>$C_3$ (üçgen): $v_1 \to \text{R}, v_2 \to \text{B}$, fakat $v_3$ hem $v_1$'e hem $v_2$'ye komşu olduğu için iki renkle boyanamaz → <strong>Bipartite değil</strong>.</li>
+      <li>Her ağaç (tree) döngüsüz olduğundan otomatik olarak iki parçalıdır!</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lsec" id="matris-temsili" data-min="5">
+  <h2>Grafların matris temsili ve $A^k$ ile yürüyüş sayma</h2>
+  <p>Bir grafı bilgisayarda veya cebirsel olarak temsil etmenin üç temel yolu vardır (Slayt 26–30):</p>
+  <ol>
+    <li><strong>Komşuluk matrisi (Adjacency matrix) $A \in \{0,1\}^{n \times n}$:</strong> $(v_i, v_j) \in E$ ise $A_{ij} = 1$, değilse $0$. Yönsüz basit grafta $A$ simetriktir ($A^T = A$) ve köşegeni $0$'dır. Satır toplamları dereceleri verir: $\sum_j A_{ij} = d(v_i)$.</li>
+    <li><strong>İnsidans matrisi (Incidence matrix) $T \in \{0,1\}^{n \times m}$:</strong> $v_i$ düğümü $e_j$ kenarının ucuysa $T_{ij} = 1$. Yönsüz grafta her sütunda tam iki $1$ vardır; yönlü grafta çıkan uç $+1$, giren uç $-1$ ile gösterilir.</li>
+    <li><strong>Komşuluk listesi (Adjacency list):</strong> Seyrek graflarda ($m \ll n^2$) bellek $O(n^2)$ yerine $O(n + m)$ olur. Dersin <code>Graph.java</code> kodunda her <code>Vertex</code> kendi komşu listesini (<code>neig</code>) tutar.</li>
+  </ol>
+
+  <div class="box box--rule"><span class="box__label">Teorem · Komşuluk matrisinin kuvvetleri ($A^k$)</span>
+    <p>$A^k$ matrisinin $(i, j)$ girdisi $(A^k)_{ij}$, $v_i$ düğümünden $v_j$ düğümüne giden <strong>tam olarak $k$ uzunluğundaki yürüyüşlerin (walks)</strong> sayısını verir.</p>
+    <p><strong>Özel durum — uzunluğu 2 olan basit yollar:</strong> Basit yönsüz bir grafta ortadaki düğüm $v$ üzerinden geçen $u - v - w$ ($u \ne w$) yollarının sayısı $\binom{d(v)}{2}$'dir. Tüm graftaki 2 uzunluklu (yönsüz) yolların toplamı:</p>
+    $$\sum_{v \in V} \binom{d(v)}{2}$$
+  </div>
+
+  <div class="quiz" id="cse222-basics-q2">
+    <p class="quiz__q">6-düzenli ve 100 düğümlü basit yönsüz bir grafta uzunluğu 2 olan (3 düğüm, 2 kenar ziyaret eden, yönü önemsiz) kaç farklı yol (path) vardır?</p>
+    <button class="quiz__opt">300<span class="why">$100 \times 6 / 2 = 300$ bu graftaki toplam kenar sayısıdır (uzunluğu 1 olan yollar).</span></button>
+    <button class="quiz__opt" data-correct>1500<span class="why">Her düğüm orta nokta olarak kendi 6 komşusundan $\binom{6}{2} = 15$ farklı çift seçebilir. 100 düğüm için $100 \times 15 = 1500$ yol vardır (2022 Final P5b!).</span></button>
+    <button class="quiz__opt">3000<span class="why">3000, $u-v-w$ ve $w-v-u$ yollarını iki ayrı yönlü yol sayarsan çıkar; yönsüz basit yolda bu ikisi aynı yoldur.</span></button>
+    <button class="quiz__opt">3600<span class="why">$100 \times 6^2 = 3600$ değeri $u-v-u$ şeklindeki geri dönen yürüyüşleri (walks) de sayar.</span></button>
+  </div>
+</section>
+
+</article>

@@ -1,0 +1,81 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Slayt 82–92 · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-allslides.pdf" target="_blank" rel="noopener noreferrer">İngilizce slaytlar (PDF) ↗</a></span>
+  </div>
+  <h1>Euler ve Hamilton Grafları, Çinli Postacı ve TSP</h1>
+  <p class="lead">Her kenardan tam bir kez geçme (Euler) ile her düğümden tam bir kez geçme (Hamilton) arasındaki derin fark, Fleury algoritması, Çinli Postacı Problemi ve Dirac teoremi.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="euler-derece-kosulu" data-min="5">
+  <h2>Euler Döngüsü ve Euler Yolu (Königsberg 1736)</h2>
+  <p>Bir <strong>Euler döngüsü (Eulerian cycle / circuit)</strong>, graftaki <strong>her kenardan tam olarak bir kez</strong> geçip başladığı düğüme dönen kapalı izdir. Başladığı yerde bitmek zorunda değilse <strong>Euler yolu (Eulerian path / trail)</strong> denir. Bağlantılı bir yönsüz grafta (Slayt 82–84):</p>
+
+  <div class="box box--rule"><span class="box__label">Euler Teoremi — Kesin Derece Koşulu</span>
+    <ul>
+      <li><strong>Euler döngüsü vardır</strong> $\Longleftrightarrow$ bağlantılı grafın <strong>tüm düğümlerinin derecesi çifttir</strong> ($d(v)$ çift, $\forall v \in V$).</li>
+      <li><strong>Açık Euler yolu vardır</strong> $\Longleftrightarrow$ bağlantılı grafta <strong>tam olarak 2 adet tek dereceli düğüm</strong> vardır (yol bu ikisinden birinde başlar, diğerinde biter).</li>
+      <li>Tek dereceli düğüm sayısı $4, 6, \dots$ ise ne Euler döngüsü ne de Euler yolu vardır! (Königsberg'in 7 köprüsünde 4 tek dereceli düğüm vardı: $3, 3, 3, 5$.)</li>
+    </ul>
+  </div>
+
+  <p><strong>Fleury Algoritması (1883 — Slayt 85):</strong> Euler döngüsü (veya yolu) olduğunu biliyorsan rotayı şöyle inşa edersin: bulunduğun düğümden çıkarken, kalan kenarlar arasında başka seçeneğin olduğu sürece <strong>köprü (bridge)</strong> olan kenarı seçme; köprüyü ancak tek çare kaldığında geç ve geçtiğin her kenarı sil.</p>
+  <div class="box box--example"><span class="box__label">Örnek</span><p>Bir üçgende A–B–C–A turu her kenarı bir kez kullanır. A’ya bir yaprak D ekle. D–A–B–C–A hâlâ her kenarı bir kez kullanır ama başladığı yerde bitmez.</p></div>
+</section>
+
+<section class="lsec" id="cinli-postaci" data-min="6">
+  <h2>Çinli Postacı Problemi (Chinese Postman Problem — 2024 Final P4!)</h2>
+  <p>Bir postacı ağırlıklı bağlantılı bir graftaki <strong>her kenarı en az bir kez</strong> geçip başladığı yere dönmek ve <strong>toplam maliyeti minimize etmek</strong> istiyor (Slayt 86–87). Eğer tüm dereceler çiftse doğrudan Euler döngüsü en iyisidir (ek maliyet $0$). Ama tek dereceli düğümler varsa bazı kenarları iki kez geçerek tüm dereceleri çift yapmalıyız!</p>
+
+  <div class="box box--rule"><span class="box__label">Çinli Postacı — 3 Adımlı Kesin Çözüm</span>
+    <ol>
+      <li><strong>Tek dereceli düğümleri bul:</strong> Tokalaşma lemması gereği sayıları mutlaka çifttir ($2k$ adet; sınavlarda genelde $4$ düğüm çıkar!).</li>
+      <li><strong>İkili en kısa yolları hesapla:</strong> Bu tek dereceli düğümler arasındaki tüm çiftlerin en kısa yol uzunluklarını bul (küçük bir tam graf $K_{2k}$ oluştur).</li>
+      <li><strong>Minimum ağırlıklı tam eşleştirmeyi (min-weight perfect matching) seç:</strong> 4 tek dereceli düğüm $\{a, b, c, d\}$ için yalnızca 3 eşleştirme vardır: $(a,b)+(c,d)$, $(a,c)+(b,d)$ ve $(a,d)+(b,c)$. En küçük toplam maliyeti veren eşleştirmedeki en kısa yol kenarları <strong>iki kez geçilir</strong> ve toplam ek maliyet bu eşleştirmenin ağırlığıdır!</li>
+    </ol>
+  </div>
+
+  <div data-exam-ref="fin-2024-p4"></div>
+
+  <div class="quiz" id="cse222-eh-q1">
+    <p class="quiz__q">Ağırlıklı bağlantılı bir grafta tam 4 tek dereceli düğüm ($u_1, u_2, u_3, u_4$) var ve aralarındaki en kısa yol uzaklıkları $d(u_1,u_2)=3,\; d(u_3,u_4)=5,\; d(u_1,u_3)=4,\; d(u_2,u_4)=2,\; d(u_1,u_4)=6,\; d(u_2,u_3)=7$ olarak hesaplandı. Çinli Postacı turunda minimum ek maliyet nedir?</p>
+    <button class="quiz__opt">8<span class="why">$(u_1, u_2) + (u_3, u_4) = 3 + 5 = 8$, ama daha ucuz bir eşleştirme mevcut!</span></button>
+    <button class="quiz__opt" data-correct>6<span class="why">Üç eşleştirme: $3+5=8$, $4+2=6$, $6+7=13$. Minimum ek maliyet $(u_1, u_3)$ ve $(u_2, u_4)$ yollarının tekrarıyla $4 + 2 = 6$'dır.</span></button>
+    <button class="quiz__opt">5<span class="why">Her 4 düğümü de eşleştirmek için iki ayrı yol gerekir; $3+2=5$ eşleştirmesi $u_2$'yi iki kez kullanır, $u_3$'ü açıkta bırakır!</span></button>
+    <button class="quiz__opt">13<span class="why">$6 + 7 = 13$ en pahalı eşleştirmedir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="hamilton-dirac-tsp" data-min="6">
+  <h2>Hamilton Döngüsü, Dirac Teoremi ve Gezgin Satıcı (TSP)</h2>
+  <p>Bir <strong>Hamilton döngüsü (Hamiltonian cycle)</strong>, graftaki <strong>her düğümden tam olarak bir kez</strong> geçip başlangıca dönen döngüdür (tüm kenarları kullanmak zorunda değildir!). Euler'in aksine Hamilton döngüsünün varlığı için basit bir "ancak ve ancak" derece testi yoktur — karar problemi <strong>NP-tam</strong>dır!</p>
+
+  <div class="box box--rule"><span class="box__label">Yeter Koşul · Dirac Teoremi (1951 — Slayt 89)</span>
+    <p>$n \ge 3$ düğümlü basit bir grafta her düğümün derecesi $d(v) \ge \frac{n}{2}$ ise graf <strong>kesinlikle Hamilton döngüsü içerir</strong>.</p>
+    <p><em>Dikkat:</em> Bu yalnızca bir <strong>yeter koşuldur (sufficient condition)</strong>! Örneğin $C_6$ döngüsünde her düğümün derecesi $2 &lt; 6/2 = 3$ olduğu hâlde $C_6$ zaten kendi başına bir Hamilton döngüsüdür (Slayt 90 alıştırması).</p>
+  </div>
+
+  <div class="box box--intuition"><span class="box__label">Euler vs. Hamilton &amp; Çinli Postacı vs. TSP</span>
+    <table>
+      <thead><tr><th>Özellik</th><th>Euler / Çinli Postacı</th><th>Hamilton / TSP</th></tr></thead>
+      <tbody>
+        <tr><td>Kapsanan öğe</td><td>Her <strong>kenar</strong> (edge)</td><td>Her <strong>düğüm</strong> (vertex)</td></tr>
+        <tr><td>Varlık testi</td><td>Polinom ($O(n+m)$ — derece kontrolü)</td><td><strong>NP-tam</strong> (genel hızlı test yok)</td></tr>
+        <tr><td>Optimizasyon</td><td>Çinli Postacı (Polinom zamanda çözülebilir)</td><td><strong>TSP</strong> (Traveling Salesman — NP-zor)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz" id="cse222-eh-q2">
+    <p class="quiz__q">Aşağıdaki ifadelerden hangisi <strong>yanlıştır</strong>?</p>
+    <button class="quiz__opt">Bağlantılı bir grafta her düğümün derecesi çiftse Euler döngüsü vardır<span class="why">Doğru — Euler teoreminin tam karakterizasyonudur.</span></button>
+    <button class="quiz__opt">$n \ge 3$ düğümlü basit grafta her $v$ için $d(v) \ge n/2$ ise Hamilton döngüsü vardır<span class="why">Doğru — Dirac teoremidir.</span></button>
+    <button class="quiz__opt" data-correct>Bir grafta $d(v) &lt; n/2$ olan düğüm varsa o grafın Hamilton döngüsü olamaz<span class="why">YANLIŞ! Dirac teoremi yalnızca yeter koşuldur, gerek koşul değildir. Örneğin $C_{10}$ grafında her düğümün derecesi $2 &lt; 5$ ama Hamilton döngüsü vardır!</span></button>
+    <button class="quiz__opt">Bir grafın Euler döngüsü olmasa bile Hamilton döngüsü olabilir<span class="why">Doğru — örneğin $K_4$ ($d=3$ tek, Euler döngüsü yok) kolayca Hamilton döngüsü içerir.</span></button>
+  </div>
+  <div class="box box--trap"><span class="box__label">Dikkat</span><p>Tek bir düğümü ortak olan iki üçgende tüm dereceler çifttir. Euler turu vardır. Hamilton döngüsü ise iki üçgen arasında geçmek için ortak düğümü tekrar ziyaret etmek zorunda kalır.</p></div>
+</section>
+
+</article>

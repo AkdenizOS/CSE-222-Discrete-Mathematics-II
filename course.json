@@ -1,0 +1,238 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/course.schema.json",
+  "version": 2,
+  "code": "CSE 222",
+  "slug": "cse-222",
+  "repo": "CSE-222-Discrete-Mathematics-II",
+  "title": "Discrete Mathematics II",
+  "program": "cse",
+  "year": 2,
+  "lead": "Çizge kuramı ve graf algoritmaları: dereceler, topolojik sıralama, BFS/DFS, Dijkstra, ağaçlar & MST, düzlemsel graflar, akış ağları, Euler/Hamilton, graf renklendirme, NP-tamlık ve 2024–2025 çıkmış sınav çözümleri.",
+  "start": {
+    "title": "İlk dersten başla",
+    "page": "?konu=graph-basics"
+  },
+  "questions": "exams/questions.json",
+  "parts": [
+    {
+      "id": "vize-temeller",
+      "title": "Graf Temelleri, Yollar ve En Kısa Yol",
+      "note": "Tokalaşma lemması, iki parçalı graflar, topolojik sıralama, izomorfizm, BFS/DFS ve Dijkstra",
+      "exam": "vize",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "graph-basics",
+          "file": "lessons/graph-basics.html",
+          "title": "Graf Temelleri, Dereceler, Özel Graflar ve Bipartite",
+          "lecture": "Slayt 1–14, 25–30",
+          "min": 20,
+          "desc": "Tokalaşma lemması, K_n, k-düzenli, K_{a,b} max kenar, tek döngü testi ve A^k ile yol sayma."
+        },
+        {
+          "kind": "lesson",
+          "slug": "walks-cycles-topsort",
+          "file": "lessons/walks-cycles-topsort.html",
+          "title": "Yürüyüş, Yol, Döngü, İzomorfizm ve Topolojik Sıralama",
+          "lecture": "Slayt 15–24",
+          "min": 22,
+          "desc": "Walk/trail/path/cycle farkı, canlı FindTopOrd(G) adımlayıcısı, topolojik sıralama ve izomorf etiketleme sayma."
+        },
+        {
+          "kind": "lesson",
+          "slug": "connectivity-shortest-paths",
+          "file": "lessons/connectivity-shortest-paths.html",
+          "title": "Bağlantılılık, BFS/DFS Keşfi ve Dijkstra En Kısa Yol",
+          "lecture": "Slayt 31–51",
+          "min": 21,
+          "desc": "SCC, FIFO/LIFO keşfi (Graph.java), canlı Isparta haritası Dijkstra tablosu ve DAG en kısa yolu."
+        }
+      ]
+    },
+    {
+      "id": "vize-agac-duzlem",
+      "title": "Ağaçlar, MST ve Düzlemsel Graflar",
+      "note": "Eksantriklik, merkez, Cayley/Prüfer, Prim & Kruskal MST, Euler formülü ve Kuratowski",
+      "exam": "vize",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "trees-and-mst",
+          "file": "lessons/trees-and-mst.html",
+          "title": "Ağaçlar, Merkez/Yarıçap, Prüfer Kodları ve MST",
+          "lecture": "Slayt 52–60",
+          "min": 23,
+          "desc": "Ağaç karakterizasyonu, eksantriklik/yarıçap/çap, Cayley n^(n-2) ve canlı Prim MST adımlayıcısı."
+        },
+        {
+          "kind": "lesson",
+          "slug": "planar-graphs",
+          "file": "lessons/planar-graphs.html",
+          "title": "Düzlemsel Graflar, Euler Formülü ve Kuratowski",
+          "lecture": "Slayt 61–71, 92",
+          "min": 22,
+          "desc": "Euler yüz formülü, 3n-6 / 2n-4 sınırları, K_5 & K_{3,3}, minörler ve Hamilton kiriş testi."
+        }
+      ]
+    },
+    {
+      "id": "vize-sorulari",
+      "title": "Vize Çıkmış Soruları (2024 & 2025)",
+      "note": "Dr. Murat Ak'ın 2024 ve 2025 Bahar vize sınavları ve çözümleri",
+      "exam": "vize",
+      "items": [
+        {
+          "kind": "questions",
+          "title": "2025 Bahar Vizesi (7 soru, çözümlü)",
+          "hash": "2025-vize",
+          "count": 7
+        },
+        {
+          "kind": "questions",
+          "title": "2024 Bahar Vizesi (7 soru, çözümlü)",
+          "hash": "2024-vize",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "final-konulari",
+      "title": "Akış Ağları, Euler/Hamilton, Renklendirme ve Karmaşıklık",
+      "note": "Ford-Fulkerson Max-Flow Min-Cut, Çinli Postacı, GreedyColor, kromatik polinom ve NP-tamlık",
+      "exam": "final",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "network-flows",
+          "file": "lessons/network-flows.html",
+          "title": "Akış Ağları, Artık Graf ve Max-Flow Min-Cut",
+          "lecture": "Slayt 72–81",
+          "min": 18,
+          "desc": "Artık graf, geri kenarlar, canlı Ford-Fulkerson & Min-Cut adımlayıcısı, Dining/Marriage modelleme."
+        },
+        {
+          "kind": "lesson",
+          "slug": "euler-and-hamilton",
+          "file": "lessons/euler-and-hamilton.html",
+          "title": "Euler & Hamilton Grafları, Çinli Postacı ve TSP",
+          "lecture": "Slayt 82–92",
+          "min": 17,
+          "desc": "Derece koşulları, Fleury algoritması, Çinli Postacı eşleştirmesi, Dirac teoremi ve TSP."
+        },
+        {
+          "kind": "lesson",
+          "slug": "graph-coloring",
+          "file": "lessons/graph-coloring.html",
+          "title": "Graf Renklendirme, GreedyColor ve Kromatik Polinom",
+          "lecture": "Slayt 93–102",
+          "min": 22,
+          "desc": "Kromatik sayı sınırları, canlı GreedyColor iyi/kötü sıralama adımlayıcısı, silme-büzme ve bağımsız kümeler."
+        },
+        {
+          "kind": "lesson",
+          "slug": "complexity-np",
+          "file": "lessons/complexity-np.html",
+          "title": "Algoritma Karmaşıklığı, İndirgeme ve NP-Tamlık",
+          "lecture": "Slayt 103–108",
+          "min": 17,
+          "desc": "P vs NP, polinom indirgeme (HamiltonianCycle ≤p LongestPath) ve 3SAT ≤p CLIQUE ispatı."
+        }
+      ]
+    },
+    {
+      "id": "final-ve-alistirma",
+      "title": "Final Çıkmışları, Alıştırma Havuzu ve Türkçe Rehber",
+      "note": "2024 Bahar Finali, 2020–2022 çıkmış graf soruları, 15 alıştırma sorusu ve kapsamlı öğrenci notları",
+      "exam": "final",
+      "items": [
+        {
+          "kind": "questions",
+          "title": "2024 Bahar Finali (7 soru, çözümlü)",
+          "hash": "2024-final",
+          "count": 7
+        },
+        {
+          "kind": "questions",
+          "title": "Konu Kavrama Alıştırmaları (15 MCQ)",
+          "hash": "alistirma",
+          "count": 15
+        },
+        {
+          "kind": "questions",
+          "title": "Tüm Soru Bankası & Sınav Arşivi"
+        },
+        {
+          "kind": "note",
+          "file": "resources/notes/graph-theory/final_document/graf_teorisi_rehberi.md",
+          "title": "Graf Teorisi Kapsamlı Türkçe Rehber (Öğrenci Notu)"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "group": "Slaytlar",
+      "title": "Graph Theory — Tüm Slaytlar (110 sayfa, EN)",
+      "file": "resources/slides/graphs-allslides.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Graph Theory — Yazdırma Sürümü (EN)",
+      "file": "resources/slides/graphs-print.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Graph Theory — Türkçe Baskı (TR)",
+      "file": "resources/slides/graphs-print-tr.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Graph Theory — Hataları Düzeltilmiş Sürüm (2024)",
+      "file": "resources/archive/discrete-math-ii-2024/graphs_errorsfixed.pdf"
+    },
+    {
+      "group": "Ders Bilgi Paketi",
+      "title": "Akdeniz Üniversitesi CSE 222 Resmi Ders Bilgi Formu",
+      "file": "resources/syllabus-cse222.pdf"
+    },
+    {
+      "group": "Ders Kodları",
+      "title": "Graph.java (BFS/DFS & Strong Connectivity)",
+      "file": "resources/code/lecture-code/Graph.java"
+    },
+    {
+      "group": "Ders Kodları",
+      "title": "GraphM.c (Komşuluk Matrisi ile BFS/DFS)",
+      "file": "resources/code/lecture-code/GraphM.c"
+    },
+    {
+      "group": "Ders Kodları",
+      "title": "GraphA.c (Komşuluk Listesi C Uygulaması)",
+      "file": "resources/code/lecture-code/GraphA.c"
+    },
+    {
+      "group": "Kitaplar",
+      "title": "R. P. Grimaldi — Discrete and Combinatorial Mathematics (5th Ed.)",
+      "file": "resources/books/grimaldi-5e.pdf"
+    },
+    {
+      "group": "Kitaplar",
+      "title": "K. H. Rosen — Discrete Mathematics and Its Applications (8th Ed.)",
+      "file": "resources/books/rosen-8e.pdf"
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Programlama Ödevleri Özeti (PA1–PA4)",
+      "file": "assignments/README.md"
+    },
+    {
+      "title": "PA4 — LaTeX/TikZ Graf Sunumu Yönergesi",
+      "file": "assignments/Programming Assingment 4/README.md"
+    },
+    {
+      "title": "PA4 — Örnek Öğrenci Sunumu (PDF)",
+      "file": "assignments/Programming Assingment 4/20220808005.pdf"
+    }
+  ]
+}

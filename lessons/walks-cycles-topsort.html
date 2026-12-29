@@ -1,0 +1,164 @@
+<style>
+.ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+@media(max-width:640px){.ts-grid{grid-template-columns:1fr}}
+.ts-card{padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--paper)}
+.ts-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ts-badge{padding:4px 9px;border-radius:8px;border:1.5px solid var(--border-strong);font-weight:700;font-size:.9rem;background:var(--bg);color:var(--fg)}
+.ts-badge--zero{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.ts-badge--pick{border-color:var(--orange-600);background:var(--orange-100);color:var(--orange-700)}
+.ts-badge--done{border-color:var(--blue-500);background:var(--blue-100);color:var(--blue-800)}
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Slayt 15–24 · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-allslides.pdf" target="_blank" rel="noopener noreferrer">İngilizce slaytlar (PDF) ↗</a></span>
+  </div>
+  <h1>Yürüyüş, Yol, Döngü, İzomorfizm ve Topolojik Sıralama</h1>
+  <p class="lead">Walk, trail, path ve cycle farkları; yönlü çevrimsiz graflarda (DAG) <code>FindTopOrd</code> algoritması, topolojik sıralama sayma tekniği ve izomorf etiketleme sayma.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="walk-trail-path" data-min="5">
+  <h2>Walk, Trail, Path ve Cycle arasındaki ince farklar</h2>
+  <p>Bir grafta $v_0$'dan $v_k$'ya kenarlar boyunca yürümeye <strong>yürüyüş (walk)</strong> denir. Üzerine kısıt ekledikçe daha dar kavramlara ulaşırız (Slayt 15):</p>
+  <table>
+    <thead><tr><th>Terim</th><th>Kenar tekrarı?</th><th>Düğüm tekrarı?</th><th>Kapalı ($v_0 = v_k$)?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Walk</strong> (Yürüyüş)</td><td>Serbest</td><td>Serbest</td><td>Açık veya kapalı</td></tr>
+      <tr><td><strong>Trail</strong> (İz)</td><td>Yasak (tüm kenarlar farklı)</td><td>Serbest</td><td>Kapalıysa <em>Circuit / Closed trail</em></td></tr>
+      <tr><td><strong>Path</strong> (Yol)</td><td>Yasak</td><td>Yasak (tüm düğümler farklı)</td><td>Hayır</td></tr>
+      <tr><td><strong>Cycle</strong> (Döngü)</td><td>Yasak</td><td>Yalnızca $v_0 = v_k$</td><td>Evet ($k \ge 3$ basit grafta)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box--rule"><span class="box__label">İki önemli lemma (Slayt 16)</span>
+    <ul>
+      <li>$u$'dan $v \ne u$'ya bir <strong>walk</strong> varsa, içinde mutlaka $u$'dan $v$'ye bir <strong>path</strong> barındırır (aradaki alt-döngüler kesilip atılır).</li>
+      <li>Tek uzunluklu her <strong>kapalı yürüyüş (closed walk)</strong>, içinde tek uzunluklu bir <strong>döngü (odd cycle)</strong> barındırır.</li>
+    </ul>
+  </div>
+
+  <div class="quiz" id="cse222-wct-q1">
+    <p class="quiz__q">Bir yönsüz grafta <code>A - B - E - H - G - D - E - F</code> dizisi hangi tanımlara uyar?</p>
+    <button class="quiz__opt">Walk ve Path<span class="why"><code>E</code> düğümü iki kez geçtiği için bu dizi bir <em>Path</em> değildir!</span></button>
+    <button class="quiz__opt" data-correct>Walk ve Trail (Path değil, Cycle değil)<span class="why">Tüm kenarlar farklıdır (dolayısıyla hem walk hem trail), ama <code>E</code> tekrar ettiği için path, başlangıç <code>A</code> ile bitiş <code>F</code> farklı olduğu için kapalı değildir.</span></button>
+    <button class="quiz__opt">Yalnızca Walk<span class="why">Kenarların hiçbiri tekrar etmediği için aynı zamanda bir <em>Trail</em>'dir.</span></button>
+    <button class="quiz__opt">Circuit ve Cycle<span class="why">Başlangıç <code>A</code> ve bitiş <code>F</code> farklı olduğu için kapalı bir yürüyüş değildir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="topological-sort" data-min="6">
+  <h2>Yönlü graflar, DAG ve <code>FindTopOrd(G)</code> algoritması</h2>
+  <p>Bir <strong>yönlü grafta (digraph)</strong> her kenarın yönü vardır: $d_{in}(v)$ giren kenar sayısı, $d_{out}(v)$ çıkan kenar sayısıdır ve $\sum d_{in}(v) = \sum d_{out}(v) = |E|$ olur.</p>
+  <p>Bir <strong>topolojik sıralama (topological order)</strong>, her $(i, j) \in E$ yönlü kenarı için $f_{ord}(i) &lt; f_{ord}(j)$ koşulunu sağlayan bir $f_{ord}: V \to \{1, \dots, n\}$ bijeksiyonudur. Bir digraph'ın topolojik sıralaması <strong>ancak ve ancak çevrimsiz (acyclic — DAG)</strong> ise vardır.</p>
+
+  <div class="box box--intuition"><span class="box__label">İspat fikri (Slayt 19)</span>
+    <p>Her çevrimsiz (DAG) yönlü grafta mutlaka $d_{in}(v) = 0$ olan en az bir düğüm vardır. Tersi olsa her düğümün bir öncülü (predecessor) olurdu; geri doğru yürürken düğüm sayısı sonlu olduğundan bir düğüme tekrar dönmek zorunda kalır ve döngü bulurduk (çelişki!).</p>
+  </div>
+
+  <p>Aşağıdaki canlı adımlayıcı, Slayt 20'deki <code>FindTopOrd(G)</code> algoritmasını 6 düğümlü bir DAG üzerinde çalıştırır. Her adımda $d_{in}(v) = 0$ olan bir düğüm seçilir, sıraya yazılır ve çıkan kenarları silinerek komşularının $d_{in}$ değerleri $1$ azaltılır:</p>
+  <div id="topsort-stepper"></div>
+</section>
+
+<section class="lsec" id="counting-topsort" data-min="5">
+  <h2>Kaç farklı topolojik sıralama vardır? (Vize klasiği!)</h2>
+  <p>Akdeniz Üniversitesi CSE 222 vizelerinde (2024 P4, 2025 P4) yalnızca bir topolojik sıralama bulmak değil, <strong>toplam kaç farklı topolojik sıralama olduğunu saymak</strong> sorulur.</p>
+
+  <div class="box box--example"><span class="box__label">Yöntem · Bağımsız zincirleri birleştirme (Interleaving)</span>
+    <p>İki ayrık zincir düşün: $D \to B \to A$ (3 düğüm) ve $E \to F \to G$ (3 düğüm). Aralarında başka kenar olmasaydı, 6 boşluktan $D, B, A$ için 3 yer seçmek (kalanlara $E, F, G$ kendi sırasıyla yerleşir) $\binom{6}{3} = 20$ geçerli sıralama verirdi.</p>
+    <p>Eğer ek olarak $D \to G$ kenarı varsa, bu 20 sıralamadan yalnızca $G$'nin $D$'den önce geldiği durumlar geçersizdir! $G$'nin $D$'den önce gelmesi için $E, F, G$ zincirinin tamamı $D$'den önce bitmelidir (tek bir sıralama: $E, F, G, D, B, A$). Dolayısıyla geçerli sayı $20 - 1 = 19$ olur!</p>
+  </div>
+
+  <div data-exam-ref="mt-2024-p4"></div>
+</section>
+
+<section class="lsec" id="isomorphism-counting" data-min="6">
+  <h2>Graf izomorfizmi ve farklı etiketleme sayısı</h2>
+  <p>İki graf $G_1$ ve $G_2$, düğümler arasında komşulukları birebir koruyan bir bijeksiyon $f: V_1 \to V_2$ varsa <strong>izomorfiktir (isomorphic)</strong>: $(u,v) \in E_1 \iff (f(u), f(v)) \in E_2$. İzomorf olmayan $n$ düğümlü basit graf sayısı $T_n$ için Slayt 24 şu sınırı verir:</p>
+  $$\frac{2^{\binom{n}{2}}}{n!} \le T_n \le 2^{\binom{n}{2}}$$
+
+  <div class="box box--rule"><span class="box__label">Simetri / Otomorfizm Kuralı (Etiketleme Sayma)</span>
+    <p>$n$ düğümlü bir grafı $n$ farklı etiketle ($A, B, C, \dots$) kaç <em>izomorf olmayan</em> biçimde etiketleyebiliriz?</p>
+    $$\text{Farklı etiketleme sayısı} = \frac{n!}{|\operatorname{Aut}(G)|}$$
+    <p>Burada $|\operatorname{Aut}(G)|$, grafın yapısını bozmayan simetri (döndürme / yansıma / eşdeğer düğüm değişimi) sayısıdır. Alternatif olarak <strong>derece sınıflarını adım adım yerleştirmek</strong> de aynı sonucu verir!</p>
+  </div>
+
+  <div data-exam-ref="mt-2025-p5"></div>
+
+  <div class="quiz" id="cse222-wct-q2">
+    <p class="quiz__q">6 düğümlü bir yol grafı $P_6$ ($v_1 - v_2 - v_3 - v_4 - v_5 - v_6$) etiketleri $A, B, C, D, E, F$ ile kaç izomorf olmayan (farklı) şekilde etiketlenebilir?</p>
+    <button class="quiz__opt">720<span class="why">$6! = 720$, baştan sona okumayla sondan başa okuma (ters çevirme simetrisi) ayrı sayılırsa çıkar; oysa ikisi izomorfiktir.</span></button>
+    <button class="quiz__opt" data-correct>360<span class="why">Bir yol grafının yalnızca 2 simetrisi vardır (özdeşlik ve ters çevirme): $|\operatorname{Aut}(P_6)| = 2$, dolayısıyla $6! / 2 = 360$.</span></button>
+    <button class="quiz__opt">120<span class="why">$6!/6 = 120$ döngü grafı $C_6$ için dönme simetrilerini böler (yansımayla $C_6$'da $6!/12 = 60$ olur); $P_6$ döndürülemez.</span></button>
+    <button class="quiz__opt">60<span class="why">60 değeri 6 düğümlü döngü $C_6$ içindir ($6! / 12 = 60$).</span></button>
+  </div>
+  <div class="box box--trap"><span class="box__label">Dikkat</span><p>Altı düğümlü bir döngü ile ayrık iki üçgenin derece dizileri aynıdır. Biri bağlantılı, diğeri iki bileşenli olduğundan izomorf olamazlar.</p></div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  const nodes = ["H", "D", "E", "B", "F", "C"];
+  const edges = [["H","D"],["H","E"],["D","B"],["E","F"],["B","C"],["F","C"],["D","F"]];
+  const indeg = {};
+  nodes.forEach(n => indeg[n] = 0);
+  edges.forEach(([, v]) => indeg[v]++);
+  const rem = new Set(nodes);
+  const order = [];
+  const frames = [];
+
+  frames.push({
+    indeg: { ...indeg }, rem: new Set(rem), order: [...order], picked: null,
+    caption: "<strong>Başlangıç:</strong> Tüm düğümlerin giriş derecesi ($d_{in}$) hesaplandı. Yalnızca <code>H</code> düğümünün $d_{in}(H) = 0$."
+  });
+
+  while (rem.size > 0) {
+    const zeros = nodes.filter(n => rem.has(n) && indeg[n] === 0);
+    if (!zeros.length) break;
+    const pick = zeros[0];
+    rem.delete(pick);
+    order.push(pick);
+    const affected = [];
+    edges.forEach(([u, v]) => {
+      if (u === pick && rem.has(v)) { indeg[v]--; affected.push(v); }
+    });
+    frames.push({
+      indeg: { ...indeg }, rem: new Set(rem), order: [...order], picked: pick,
+      caption: `<strong>Adım ${order.length}:</strong> $d_{in}=0$ olan <code>${pick}</code> seçilip çıkarıldı` +
+        (affected.length ? `; komşuların (${affected.map(x => `<code>${x}</code>`).join(", ")}) giriş derecesi 1 azaltıldı.` : "; çıkan kenarı yok.")
+    });
+  }
+
+  const el = document.getElementById("topsort-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "FindTopOrd(G) — Giriş Derecesi 0 Silme Adımlayıcısı",
+      frames,
+      render(f, idx, stage) {
+        const edgeText = edges.map(([u, v]) => {
+          const active = f.rem.has(u) && f.rem.has(v);
+          return `<span style="opacity:${active ? 1 : .35};margin-right:8px;font-family:var(--font-mono,monospace);font-size:.88rem">${u}→${v}</span>`;
+        }).join("");
+        const cards = nodes.map(n => {
+          const isDone = !f.rem.has(n);
+          const isPick = n === f.picked;
+          const isZero = f.rem.has(n) && f.indeg[n] === 0;
+          const cls = isPick ? "ts-badge--pick" : (isDone ? "ts-badge--done" : (isZero ? "ts-badge--zero" : ""));
+          const label = isDone ? `${n} ✓` : `${n} (dᵢₙ=${f.indeg[n]})`;
+          return `<span class="ts-badge ${cls}">${label}</span>`;
+        }).join("");
+        const ordHtml = f.order.length
+          ? f.order.map((n, k) => `<span class="ts-badge ts-badge--done">${k+1}. ${n}</span>`).join(" ")
+          : '<span class="src">Henüz boş</span>';
+        stage.innerHTML = `<div class="ts-grid">
+          <div class="ts-card"><div class="src">Düğümler ve $d_{in}$ durumu</div><div class="ts-badges">${cards}</div></div>
+          <div class="ts-card"><div class="src">Oluşan Topolojik Sıra</div><div class="ts-badges">${ordHtml}</div></div>
+        </div><div class="src" style="margin-top:6px">Kenarlar: ${edgeText}</div>`;
+      }
+    });
+  }
+})();
+</script>

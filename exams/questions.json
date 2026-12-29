@@ -1,0 +1,893 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/questions.schema.json",
+  "version": 2,
+  "groups": [
+    {
+      "id": "2025-vize",
+      "title": "2025 Bahar Vizesi (16 Nisan 2025)",
+      "note": "Dr. Murat Ak — CSE 222 2025 Bahar vizesinin 7 klasik sorusu ve doğrulanmış çözümleri",
+      "exam": "vize",
+      "primary": true
+    },
+    {
+      "id": "2024-vize",
+      "title": "2024 Bahar Vizesi (25 Nisan 2024)",
+      "note": "Dr. Murat Ak — CSE 222 2024 Bahar vizesinin 6 klasik sorusu ve temiz çözümleri",
+      "exam": "vize"
+    },
+    {
+      "id": "2024-final",
+      "title": "2024 Bahar Finali (10 Haziran 2024)",
+      "note": "Dr. Murat Ak — CSE 222 2024 Bahar finalinin 7 klasik sorusu (akış, düzlemsellik, Çinli postacı, renklendirme)",
+      "exam": "final"
+    },
+    {
+      "id": "eski-sinavlar",
+      "title": "2020–2022 Çıkmış Graf Soruları",
+      "note": "Önceki dönem CSE 221 final ve bütünleme sınavlarından doğrulanmış graf teorisi soruları",
+      "exam": "final"
+    },
+    {
+      "id": "alistirma",
+      "title": "Konu Kavrama Alıştırmaları (CSE 222 Slaytları)",
+      "note": "Dersin 110 sayfalık slayt setinden her konu için hazırlanmış çoktan seçmeli kavram soruları (çıkmış sınav değildir)",
+      "exam": "practice"
+    }
+  ],
+  "topics": [
+    {
+      "id": "graph-basics",
+      "title": "Graf Temelleri, Dereceler, Özel Graflar & Bipartite",
+      "lesson": "graph-basics"
+    },
+    {
+      "id": "walks-cycles-topsort",
+      "title": "Walk/Path/Cycle, İzomorfizm & Topolojik Sıralama",
+      "lesson": "walks-cycles-topsort"
+    },
+    {
+      "id": "connectivity-shortest-paths",
+      "title": "Bağlantılılık, BFS/DFS & Dijkstra En Kısa Yol",
+      "lesson": "connectivity-shortest-paths"
+    },
+    {
+      "id": "trees-and-mst",
+      "title": "Ağaçlar, Merkez/Yarıçap, Prüfer & MST",
+      "lesson": "trees-and-mst"
+    },
+    {
+      "id": "planar-graphs",
+      "title": "Düzlemsel Graflar, Euler Formülü & Kuratowski",
+      "lesson": "planar-graphs"
+    },
+    {
+      "id": "network-flows",
+      "title": "Akış Ağları, Artık Graf & Max-Flow Min-Cut",
+      "lesson": "network-flows"
+    },
+    {
+      "id": "euler-and-hamilton",
+      "title": "Euler & Hamilton Grafları, Çinli Postacı & TSP",
+      "lesson": "euler-and-hamilton"
+    },
+    {
+      "id": "graph-coloring",
+      "title": "Graf Renklendirme, GreedyColor & Kromatik Polinom",
+      "lesson": "graph-coloring"
+    },
+    {
+      "id": "complexity-np",
+      "title": "Algoritma Karmaşıklığı, İndirgeme & NP-Tamlık",
+      "lesson": "complexity-np"
+    }
+  ],
+  "papers": [
+    {
+      "id": "2025-spring-midterm-sol",
+      "title": "2025 Bahar Vizesi — Çözümlü (16.04.2025)",
+      "term": "2024-2025 Bahar",
+      "exam": "vize",
+      "file": "exams/archive/midterm/2025 Midterm 16.04.2025/dm2-25-mt-exam-sol.pdf",
+      "note": "7 soru (P1–P7), Dr. Murat Ak'ın el yazısı çözümleriyle birlikte"
+    },
+    {
+      "id": "2025-spring-midterm-p1-5",
+      "title": "2025 Bahar Vizesi — Sayfa 1 Fotoğrafı (P1–P5)",
+      "term": "2024-2025 Bahar",
+      "exam": "vize",
+      "file": "exams/archive/midterm/2025 Midterm 16.04.2025/1 2 3 4 5 .jpg",
+      "note": "Sınav kâğıdı 1. sayfa fotoğrafı"
+    },
+    {
+      "id": "2025-spring-midterm-p6-7",
+      "title": "2025 Bahar Vizesi — Sayfa 2 Fotoğrafı (P6–P7)",
+      "term": "2024-2025 Bahar",
+      "exam": "vize",
+      "file": "exams/archive/midterm/2025 Midterm 16.04.2025/6 7.jpg",
+      "note": "Sınav kâğıdı 2. sayfa fotoğrafı"
+    },
+    {
+      "id": "2024-spring-midterm",
+      "title": "2024 Bahar Vizesi (25.04.2024)",
+      "term": "2023-2024 Bahar",
+      "exam": "vize",
+      "file": "exams/archive/midterm/dm-24-mt.pdf",
+      "solutionFile": "exams/archive/midterm/dm-24-mt-cleansol.pdf",
+      "note": "6 soru (P1–P6), temiz çözüm dosyası ile"
+    },
+    {
+      "id": "2024-spring-midterm-sol-alt",
+      "title": "2024 Bahar Vizesi — Ders Çözümleri",
+      "term": "2023-2024 Bahar",
+      "exam": "vize",
+      "file": "exams/archive/midterm/dm-24-mtsolutions.pdf",
+      "note": "Derste çözülmüş alternatif çözüm kopyası"
+    },
+    {
+      "id": "2024-spring-final-clean",
+      "title": "2024 Bahar Finali — Temiz Çözümlü (10.06.2024)",
+      "term": "2023-2024 Bahar",
+      "exam": "final",
+      "file": "exams/archive/final/dm2-24-final-exam-sol-clean.pdf",
+      "note": "7 soru (P1–P7): akış ağı, konferans oturma, düzlemsellik, Çinli postacı, GreedyColor, K4 renklendirme, kromatik polinom"
+    },
+    {
+      "id": "2024-spring-final-lecture",
+      "title": "2024 Bahar Finali — Derste Çözülen Kopya",
+      "term": "2023-2024 Bahar",
+      "exam": "final",
+      "file": "exams/archive/final/dm2-24-final-exam-sol-fromlecture.pdf",
+      "note": "Derste anlatılan notlu final çözümü"
+    },
+    {
+      "id": "2022-fall-final",
+      "title": "2022 Güz Finali (CSE 221, 04.01.2023)",
+      "term": "2022-2023 Güz",
+      "exam": "final",
+      "file": "exams/archive/final/dm2022fin.pdf",
+      "solutionFile": "exams/archive/final/dm2022fin_annotated.pdf",
+      "note": "P1–P6 graf teorisi (walk/path, topsort, bipartite, Dijkstra, 2-yol sayma, max-flow), P7–P8 sayma"
+    },
+    {
+      "id": "2020-fall-resit",
+      "title": "2020 Güz Bütünleme Sınavı (CSE 221, 12.02.2021)",
+      "term": "2020-2021 Güz",
+      "exam": "butunleme",
+      "file": "exams/archive/final/dm-2020F-resit.pdf",
+      "note": "P4 iki parçalı/düzlemsel graf, P5 MST; P1–P3 sayma"
+    },
+    {
+      "id": "2019-fall-final-sol",
+      "title": "2019 Güz Finali — Çözümlü (Taranmış PDF)",
+      "term": "2019-2020 Güz",
+      "exam": "final",
+      "file": "exams/archive/final/dis-2019f-final-sol.pdf",
+      "note": "Eski dönem taranmış çözüm arşivi"
+    },
+    {
+      "id": "2018-fall-final-sol",
+      "title": "2018 Güz Finali — Çözümlü (Taranmış PDF)",
+      "term": "2018-2019 Güz",
+      "exam": "final",
+      "file": "exams/archive/final/disc-2018f-fin-sol.pdf",
+      "note": "Eski dönem taranmış çözüm arşivi"
+    },
+    {
+      "id": "2017-fall-final-sol",
+      "title": "2017 Güz Finali — Çözümlü (Taranmış PDF)",
+      "term": "2017-2018 Güz",
+      "exam": "final",
+      "file": "exams/archive/final/discrete2017finalsol.pdf",
+      "note": "Eski dönem taranmış çözüm arşivi (CamScanner)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "mt-2025-p1",
+      "type": "open",
+      "group": "2025-vize",
+      "topics": ["graph-basics"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2025 Bahar Vizesi · P1 (10 puan)",
+      "number": "P1",
+      "points": 10,
+      "paper": "exams/archive/midterm/2025 Midterm 16.04.2025/dm2-25-mt-exam-sol.pdf#page=1",
+      "summary": "7 düğümlü 3-düzenli (3-regular) graf çizilebilir mi?",
+      "stem": "Draw a 3-regular graph having 7 vertices, if possible. If not possible briefly prove why.",
+      "hints": [
+        "Tokalaşma Lemmasını (Handshaking Lemma) kullan: $\\sum_{v \\in V} d(v) = 2|E|$."
+      ],
+      "solutionHtml": "<p><strong>İmkânsızdır.</strong> Her düğümün derecesi $3$ ve toplam $7$ düğüm olsaydı, derece toplamı $\\sum d(v) = 7 \\times 3 = 21$ olurdu. Tokalaşma Lemması gereği $\\sum d(v) = 2|E|$ her zaman <strong>çift</strong> olmalıdır; $21 = 2|E|$ sağlayan bir tamsayı $|E|$ yoktur.</p>",
+      "ref": "CSE 222 · Spring 2025 Midterm (16/04/2025), P1"
+    },
+    {
+      "id": "mt-2025-p2",
+      "type": "open",
+      "group": "2025-vize",
+      "topics": ["planar-graphs"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2025 Bahar Vizesi · P2 (10 puan)",
+      "number": "P2",
+      "points": 10,
+      "paper": "exams/archive/midterm/2025 Midterm 16.04.2025/dm2-25-mt-exam-sol.pdf#page=1",
+      "summary": "15 düğümlü basit düzlemsel bir grafın en fazla kaç kenarı olabilir?",
+      "stem": "At most how many edges can a planar graph with 15 vertices have?",
+      "hints": [
+        "Maksimum kenar için tüm yüzler üçgen olur: $3f = 2e$ ve Euler formülü $f = e - n + 2$."
+      ],
+      "solutionHtml": "<p>Basit bir düzlemsel grafta ($n \\ge 3$) maksimum kenar sayısına tüm yüzler üçgen olduğunda ulaşılır: $3f \\le 2e$. Euler formülü $f = e - n + 2$ ile birleştirirsek:</p><p>$$3(e - n + 2) \\le 2e \\implies e \\le 3n - 6$$</p><p>$n = 15$ için en fazla $e = 3(15) - 6 = \\mathbf{39}$ kenar olabilir.</p>",
+      "ref": "CSE 222 · Spring 2025 Midterm (16/04/2025), P2"
+    },
+    {
+      "id": "mt-2025-p3",
+      "type": "open",
+      "group": "2025-vize",
+      "topics": ["trees-and-mst"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2025 Bahar Vizesi · P3 (10 puan)",
+      "number": "P3",
+      "points": 10,
+      "paper": "exams/archive/midterm/2025 Midterm 16.04.2025/dm2-25-mt-exam-sol.pdf#page=1",
+      "summary": "Eksantriklikleri 4, 4, 4, 3, 3, 2 olan 6 düğümlü graf inşası",
+      "stem": "Draw a graph with 6 vertices with eccentricities 4, 4, 4, 3, 3, 2.",
+      "hints": [
+        "5 düğümlü yol grafı $P_5$'in eksantriklikleri $4, 3, 2, 3, 4$'tür. 6. düğümü nereye bağlarsan yeni düğümün eksantrikliği 4 olur ve diğerleri değişmez?"
+      ],
+      "solutionHtml": "<p>Önce 5 düğümlü bir yol kur: $v_1 - v_2 - v_3 - v_4 - v_5$. Bu düğümlerin eksantriklikleri sırasıyla $4, 3, 2, 3, 4$'tür. Şimdi 6. düğüm $v_6$'yı $v_4$'e bağla (yani $v_4$'te iki yaprak $v_5$ ve $v_6$ olsun). Uzaklıklar:</p><ul><li>$\\varepsilon(v_1) = 4$, $\\varepsilon(v_5) = 4$, $\\varepsilon(v_6) = 4$</li><li>$\\varepsilon(v_2) = 3$, $\\varepsilon(v_4) = 3$</li><li>$\\varepsilon(v_3) = 2$ (tek merkez!)</li></ul><p>Sonuç: $4, 4, 4, 3, 3, 2$ elde edilir.</p>",
+      "ref": "CSE 222 · Spring 2025 Midterm (16/04/2025), P3"
+    },
+    {
+      "id": "mt-2025-p4",
+      "type": "open",
+      "group": "2025-vize",
+      "topics": ["walks-cycles-topsort"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2025 Bahar Vizesi · P4 (15 puan)",
+      "number": "P4",
+      "points": 15,
+      "paper": "exams/archive/midterm/2025 Midterm 16.04.2025/dm2-25-mt-exam-sol.pdf#page=1",
+      "summary": "3x3 ızgara benzeri 9 düğümlü DAG'da toplam topolojik sıralama sayısı",
+      "stem": "How many different topological orderings exist for the given 9-vertex DAG (A→B→C, D→E→F, G→H→I with vertical edges A→D→G, B→E→H, C→F→I and diagonal/grid constraints as drawn on the exam sheet)?",
+      "hints": [
+        "Zorunlu başlangıç/bitiş düğümlerini sabitle (A en başta, I en sonda), ardından C, F ve G'nin H'ye göre konumlarına göre vaka ayır (sınav çözümüne bak)."
+      ],
+      "solutionHtml": "<p>Dr. Murat Ak'ın çözümündeki düğüm zincirinde ($A \\to D \\to B \\to E \\to H \\to I$ omurgası ile $B \\to C \\to F \\to I$, $E \\to F$, $D \\to G \\to H$ kenarları):</p><ul><li>Hem $C$ hem $F$, $H$'den sonra ise (1 dizilim): $G$ için $3$ yer $\\implies 1 \\times 3 = 3$.</li><li>Yalnızca $F$, $H$'den sonra ise (2 dizilim): $G$ için $4$ yer $\\implies 2 \\times 4 = 8$.</li><li>Hem $C$ hem $F$, $H$'den önce ise (2 dizilim): $G$ için $5$ yer $\\implies 2 \\times 5 = 10$.</li></ul><p>Toplam: $3 + 8 + 10 = \\mathbf{21}$ farklı topolojik sıralama vardır. (Orijinal çizim için yukarıdaki sınav PDF bağlantısına bak.)</p>",
+      "ref": "CSE 222 · Spring 2025 Midterm (16/04/2025), P4"
+    },
+    {
+      "id": "mt-2025-p5",
+      "type": "open",
+      "group": "2025-vize",
+      "topics": ["walks-cycles-topsort"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2025 Bahar Vizesi · P5 (15 puan)",
+      "number": "P5",
+      "points": 15,
+      "paper": "exams/archive/midterm/2025 Midterm 16.04.2025/dm2-25-mt-exam-sol.pdf#page=1",
+      "summary": "6 düğümlü simetrik elmas+2 yaprak grafının izomorf olmayan etiketleme sayısı",
+      "stem": "In how many distinct ways can the vertices of the 6-vertex graph (a 4-cycle A–B–C–D plus edge B–D? No: 4-cycle A–B–C–D with two degree-1 leaves E attached to A and F attached to C) be labeled using labels A, B, C, D, E, F? Labelings that are isomorphic (can be obtained from one another by rotation or reflection) are considered the same.",
+      "hints": [
+        "Grafın kaç farklı simetrisi (otomorfizmi) vardır? Yatay yansıma (sol–sağ değişimi) ve dikey yansıma (B ile D'nin yer değişimi)!"
+      ],
+      "solutionHtml": "<p>Graf, ortada 4-döngü ($A-B-C-D-A$) ve karşılıklı $A, C$ köşelerine bağlı birer yapraktan ($E-A$ ve $C-F$) oluşur.</p><p><strong>Yöntem 1 (Otomorfizm):</strong> Sol–sağ simetrisi ($2$ kat) ve üst–alt $B \\leftrightarrow D$ simetrisi ($2$ kat) bağımsız olduğundan $|\\operatorname{Aut}(G)| = 2 \\times 2 = 4$. Dolayısıyla farklı etiketleme sayısı:</p><p>$$\\frac{6!}{4} = \\frac{720}{4} = \\mathbf{180}$$</p><p><strong>Yöntem 2 (Sırayla yerleştirme):</strong> Önce 2 yaprağa etiket seç: $\\binom{6}{2} = 15$ (alfabetik küçüğü sola koyarak sol–sağ simetrisini kır). Sonra sol ve sağ 3-dereceli köşelere sırasıyla $4 \\times 3 = 12$ şekilde yerleştir; kalan 2 etiket $B$ ve $D$'ye simetrik olduğundan tek türlü yerleşir: $15 \\times 12 = \\mathbf{180}$.</p>",
+      "ref": "CSE 222 · Spring 2025 Midterm (16/04/2025), P5"
+    },
+    {
+      "id": "mt-2025-p6",
+      "type": "open",
+      "group": "2025-vize",
+      "topics": ["connectivity-shortest-paths"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2025 Bahar Vizesi · P6 (20 puan)",
+      "number": "P6",
+      "points": 20,
+      "paper": "exams/archive/midterm/2025 Midterm 16.04.2025/dm2-25-mt-exam-sol.pdf#page=2",
+      "summary": "Batı Akdeniz–Ege haritasında Isparta'dan tüm şehirlere Dijkstra algoritması",
+      "stem": "In the map of Western Anatolia cities (Isparta, Burdur, Afyon, Antalya, Denizli, Muğla, Uşak, Aydın, Manisa, İzmir), find the shortest paths from Isparta to all other cities by using Dijkstra's Algorithm and fill the distance table.",
+      "hints": [
+        "İlk satır: Burdur=3, Afyon=18, Antalya=22, diğerleri ∞. En küçük olan Burdur (3) seçilir ve Antalya $3+17=20$, Denizli $3+16=19$, Uşak $3+25=28$ olarak güncellenir."
+      ],
+      "solutionHtml": "<p>Isparta'dan başlayarak Dijkstra şehir keşif sırası ve kesin en kısa mesafeler (sınav çözüm kâğıdı sayfa 2):</p><ol><li><strong>Isparta</strong> (0) → <strong>Burdur</strong> (3) → <strong>Afyon</strong> (18) → <strong>Denizli</strong> (19) → <strong>Antalya</strong> (20) → <strong>Uşak</strong> (28) → <strong>Muğla</strong> (33) → <strong>Aydın</strong> (35) → <strong>İzmir</strong> (50) → <strong>Manisa</strong> (53).</li></ol><p>Son satırdaki kutulu cevaplar: Uşak = <strong>28</strong>, Aydın = <strong>35</strong>, Manisa = <strong>53</strong>, İzmir = <strong>50</strong>.</p>",
+      "ref": "CSE 222 · Spring 2025 Midterm (16/04/2025), P6"
+    },
+    {
+      "id": "mt-2025-p7",
+      "type": "open",
+      "group": "2025-vize",
+      "topics": ["network-flows"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2025 Bahar Vizesi · P7 (20 puan)",
+      "number": "P7",
+      "points": 20,
+      "paper": "exams/archive/midterm/2025 Midterm 16.04.2025/dm2-25-mt-exam-sol.pdf#page=2",
+      "summary": "Akış ağında artık graf, artırıcı yol ile güncelleme ve Min-Cut maksimallik ispatı",
+      "stem": "A flow network with initial flow of value 10 (edges from s: 2/2, 3/4, 5/7) is given. (a) Draw the residual graph and find out whether the flow can be increased, (b) Update the flow accordingly, (c) Show that it is indeed a maximum flow.",
+      "hints": [
+        "Orta kenardan $s \\to$ orta-sol ($4-3=1$ kalan kapasite) üzerinden alt-sağ düğüme, oradan $t$'ye ($6-5=1$) bir artırıcı yol geçiyor!"
+      ],
+      "solutionHtml": "<p>(a) Artık grafta $s$'ten orta-sol düğüme $1$, oradan alt-sağ düğüme $3$, oradan $t$'ye $1$ kapasiteli bir artırıcı yol vardır ($\\Delta = +1$).<br>(b) Bu yol boyunca akışlar güncellenir: $3/4 \\to 4/4$, $3/6 \\to 4/6$, $5/6 \\to 6/6$. Yeni toplam akış $10 + 1 = \\mathbf{11}$ olur.<br>(c) Son artık grafta $s$'ten yalnızca kendisi (ve alt-sol düğüm, oradan da üst/orta tarafa giden ileri kapasite yok) ulaşılabilir; kesit üzerinden $P \\to \\bar{P}$ kalan artık kapasite $0$ olduğu için $F = 11$ maksimum akıştır.</p>",
+      "ref": "CSE 222 · Spring 2025 Midterm (16/04/2025), P7"
+    },
+    {
+      "id": "mt-2024-p1",
+      "type": "open",
+      "group": "2024-vize",
+      "topics": ["graph-basics"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2024 Bahar Vizesi · P1 (20 puan)",
+      "number": "P1",
+      "points": 20,
+      "paper": "exams/archive/midterm/dm-24-mt-cleansol.pdf#page=1",
+      "summary": "6 düğümlü 3-düzenli graf çizimi ve 13 düğümlü tam iki parçalı grafta maksimum kenar sayısı",
+      "stem": "a) Draw a 3-regular graph having 6 vertices. b) In a complete bipartite graph with 13 vertices, what is the maximum number of edges?",
+      "hints": [
+        "a) $K_{3,3}$ veya üçgen prizma grafını düşün. b) $a + b = 13$ iken $a \\cdot b$ ne zaman en büyük olur?"
+      ],
+      "solutionHtml": "<p><strong>a)</strong> $K_{3,3}$ (3 solda, 3 sağda, aralarındaki tüm 9 kenar) 6 düğümlü ve her düğümünün derecesi $3$ olan basit bir 3-düzenli graftır. (Üçgen prizma da geçerlidir.)</p><p><strong>b)</strong> 13 düğümlü tam iki parçalı graflar $K_{1,12}, K_{2,11}, K_{3,10}, K_{4,9}, K_{5,8}, K_{6,7}$'dir. $|E(K_{m,n})| = m \\cdot n$ olduğundan maksimum kenar sayısı $K_{6,7}$ ile $6 \\times 7 = \\mathbf{42}$ olur.</p>",
+      "ref": "CSE 222 · Spring 2024 Midterm (25/04/2024), P1"
+    },
+    {
+      "id": "mt-2024-p2a",
+      "type": "open",
+      "group": "2024-vize",
+      "topics": ["graph-basics"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2024 Bahar Vizesi · P2a (10 puan)",
+      "number": "P2a",
+      "points": 10,
+      "paper": "exams/archive/midterm/dm-24-mt-cleansol.pdf#page=1",
+      "summary": "$K_6$ ve $K_{5,5}$ graflarının tüm düğüm çiftleri birbirine bağlandığında toplam kenar sayısı",
+      "stem": "If we draw $K_6$ and $K_{5,5}$ and then draw an edge from every vertex of $K_6$ to every vertex of $K_{5,5}$, how many edges will the final graph have?",
+      "hints": [
+        "Üç grup kenarı ayrı ayrı topla: $K_6$'nın kendi kenarları + $K_{5,5}$'in kendi kenarları + ikisi arasına eklenen çapraz kenarlar."
+      ],
+      "solutionHtml": "<p>Toplam kenar sayısı üç ayrık parçanın toplamıdır:</p><ul><li>$K_6$ içi: $\\binom{6}{2} = 15$</li><li>$K_{5,5}$ içi: $5 \\times 5 = 25$ (toplam $5+5=10$ düğüm)</li><li>$K_6$ (6 düğüm) ile $K_{5,5}$ (10 düğüm) arası: $6 \\times 10 = 60$</li></ul><p>Toplam: $15 + 25 + 60 = \\mathbf{100}$ kenar.</p>",
+      "ref": "CSE 222 · Spring 2024 Midterm (25/04/2024), P2a"
+    },
+    {
+      "id": "mt-2024-p2b",
+      "type": "open",
+      "group": "2024-vize",
+      "topics": ["walks-cycles-topsort"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2024 Bahar Vizesi · P2b (10 puan)",
+      "number": "P2b",
+      "points": 10,
+      "paper": "exams/archive/midterm/dm-24-mt-cleansol.pdf#page=1",
+      "summary": "Altıgen + iki dikey kirişli 6 düğümlü grafın izomorf olmayan etiketleme sayısı",
+      "stem": "In how many different ways can the 6-vertex graph (hexagon A-B-C-D-E-F with two vertical chords B-F and C-E) be labeled? Isomorphic labelings (e.g., mirrored around the y-axis) are considered the same.",
+      "hints": [
+        "Derecesi 2 olan iki köşe ($A$ ve $D$) ile derecesi 3 olan 4 köşe ($B, C, E, F$) arasındaki simetri grubunu say."
+      ],
+      "solutionHtml": "<p>Grafın 2 adet $2$-dereceli ($A, D$) ve 4 adet $3$-dereceli ($B, C, E, F$) düğümü vardır. Simetriler: yatay yansıma (2) ve dikey yansıma (2) olmak üzere $|\\operatorname{Aut}(G)| = 4$.</p><p>Farklı etiketleme sayısı: $\\frac{6!}{4} = \\mathbf{180}$ (veya Dr. Murat Ak'ın çözümüyle: 2-dereceli köşeler için $\\binom{6}{2}=15$, ilk 2-derecelinin iki komşusu için $\\binom{4}{2}=6$, kalan 2 komşunun eşleşmesi için $2 \\implies 15 \\times 6 \\times 2 = \\mathbf{180}$).</p>",
+      "ref": "CSE 222 · Spring 2024 Midterm (25/04/2024), P2b"
+    },
+    {
+      "id": "mt-2024-p3",
+      "type": "open",
+      "group": "2024-vize",
+      "topics": ["trees-and-mst"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2024 Bahar Vizesi · P3 (10 puan)",
+      "number": "P3",
+      "points": 10,
+      "paper": "exams/archive/midterm/dm-24-mt-cleansol.pdf#page=1",
+      "summary": "8 düğümlü grafta eksantriklik, yarıçap (radius), çap (diameter) ve merkez (center)",
+      "stem": "Find the measures (Eccentricity of G, Eccentricity of H, Radius, Diameter, Center) for the 8-vertex graph A, B, C, D, E, F, G, H shown on the exam paper.",
+      "hints": [
+        "Her düğümden en uzak düğüme olan en kısa yol uzunluğunu (BFS mesafesi) hesapla; en küçük değer Radius, en büyük değer Diameter'dır."
+      ],
+      "solutionHtml": "<p>Her düğümün eksantrikliği: $\\varepsilon(A)=3,\\; \\varepsilon(B)=3,\\; \\varepsilon(F)=3$ ve $\\varepsilon(C)=\\varepsilon(D)=\\varepsilon(E)=\\varepsilon(G)=\\varepsilon(H)=2$.</p><ul><li>Eccentricity of $G$: <strong>2</strong></li><li>Eccentricity of $H$: <strong>2</strong></li><li>Radius: <strong>2</strong></li><li>Diameter: <strong>3</strong></li><li>Center: <strong>$\\{C, D, E, G, H\\}$</strong></li></ul>",
+      "ref": "CSE 222 · Spring 2024 Midterm (25/04/2024), P3"
+    },
+    {
+      "id": "mt-2024-p4",
+      "type": "open",
+      "group": "2024-vize",
+      "topics": ["walks-cycles-topsort"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2024 Bahar Vizesi · P4 (15 puan)",
+      "number": "P4",
+      "points": 15,
+      "paper": "exams/archive/midterm/dm-24-mt-cleansol.pdf#page=1",
+      "summary": "8 düğümlü DAG'da topolojik sıralama bulma ve toplam farklı sıralama sayısını hesaplama",
+      "stem": "For the 8-vertex DAG (H→D→B→A→C, H→E→F→G→C, and cross edge D→G), (a) give a topological order, (b) find how many different topological orders exist.",
+      "hints": [
+        "$H$ kesinlikle 1., $C$ kesinlikle 8. sıradadır. Ortadaki 6 yere $D,B,A$ ile $E,F,G$ zincirlerini yerleştirip $D \\to G$ kuralını bozanları çıkar."
+      ],
+      "solutionHtml": "<p><strong>a)</strong> Örnek geçerli sıra: <code>H, D, B, E, F, A, G, C</code> (veya <code>H, D, E, F, G, B, A, C</code>).</p><p><strong>b)</strong> $H$ daima ilk, $C$ daima son düğümdür. $D \\to G$ kenarı olmasaydı aradaki 6 konumdan $D, B, A$ için 3 yer seçmek $\\binom{6}{3} = 20$ sıra verirdi (kalanlara $E, F, G$ kendi sırasıyla yerleşir). $D \\to G$ kısıtını bozan, yani $G$'nin $D$'den önce geldiği tek dizilim <code>H, E, F, G, D, B, A, C</code>'dir. Dolayısıyla cevap $\\binom{6}{3} - 1 = \\mathbf{19}$.</p>",
+      "ref": "CSE 222 · Spring 2024 Midterm (25/04/2024), P4"
+    },
+    {
+      "id": "mt-2024-p5",
+      "type": "open",
+      "group": "2024-vize",
+      "topics": ["trees-and-mst"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2024 Bahar Vizesi · P5 (15 puan)",
+      "number": "P5",
+      "points": 15,
+      "paper": "exams/archive/midterm/dm-24-mt-cleansol.pdf#page=2",
+      "summary": "16 şehirden oluşan Türkiye alt haritasında Prim algoritmasıyla MST oluşturma",
+      "stem": "In the 16-city map (İzmir, Manisa, Aydın, Muğla, Denizli, Uşak, Afyon, Isparta, Burdur, Antalya, Konya, Karaman, Mersin, Niğde, Nevşehir, Aksaray), find a minimum spanning tree using Prim's Algorithm starting from a random city (except Antalya) and list cities in the order added.",
+      "hints": [
+        "Örneğin Uşak'tan başla: her adımda ağaçtaki şehirlerden dışarıdaki şehirlere giden en küçük ağırlıklı kenarı seç."
+      ],
+      "solutionHtml": "<p>Uşak'tan başlayarak Prim eklenme sırası (Dr. Murat Ak'ın çözümü):<br>1. Uşak → 2. Denizli (12) → 3. Muğla (13) → 4. Aydın (11) → 5. Manisa (14) → 6. İzmir (5) → 7. Afyon (15) → 8. Isparta (20) → 9. Burdur (3) → 10. Antalya (17) → 11. Konya (30) → 12. Karaman (19) → 13. Mersin (24) → 14. Niğde (24) → 15. Nevşehir (9) → 16. Aksaray (8).</p>",
+      "ref": "CSE 222 · Spring 2024 Midterm (25/04/2024), P5"
+    },
+    {
+      "id": "mt-2024-p6",
+      "type": "open",
+      "group": "2024-vize",
+      "topics": ["planar-graphs"],
+      "exam": "vize",
+      "lang": "en",
+      "label": "2024 Bahar Vizesi · P6 (20 puan)",
+      "number": "P6",
+      "points": 20,
+      "paper": "exams/archive/midterm/dm-24-mt-cleansol.pdf#page=2",
+      "summary": "5 ev–2 altyapı ($K_{5,2}$), 3-düzenli 8 düğümlü düzlemsel grafta yüz sayısı ve rastgele $n=5$ / $K_{3,3}$ düzlemsellik olasılığı",
+      "stem": "a) Can five houses be connected to two utilities without crossings? b) Into how many regions is the plane divided by a 3-regular planar graph with 8 vertices? c) What is the probability that a random 5-vertex graph (each edge w.p. 1/2) is planar? d) Same for a random 6-vertex bipartite graph with parts of size 3 and 3.",
+      "hints": [
+        "a) $K_{2,5}$'i 2 altyapıyı üst-alt koyarak çiz. b) $3 \\cdot 8 = 2e$ ve $f = e - n + 2$. c–d) 5 düğümde tek düzlemsel olmayan graf $K_5$, $3+3$ iki parçalıda tek düzlemsel olmayan $K_{3,3}$'tür!"
+      ],
+      "solutionHtml": "<p><strong>a) Evet!</strong> İki altyapıyı ($U_1, U_2$) ev sırasının üstüne ve altına yerleştirip 5 evin her birine bağlarsak hiç kenar kesişmez ($K_{2,5}$ düzlemseldir).</p><p><strong>b)</strong> $3$-düzenli ve $n = 8 \\implies 2e = 3 \\times 8 = 24 \\implies e = 12$. Euler formülünden $f = e - n + 2 = 12 - 8 + 2 = \\mathbf{6}$ bölge.</p><p><strong>c)</strong> 5 düğümlü bir basit graf yalnızca <strong>$K_5$</strong> olduğunda (tüm $\\binom{5}{2} = 10$ kenar mevcutsa) düzlemsel değildir. Olasılık: $1 - \\frac{1}{2^{10}} = \\mathbf{\\frac{1023}{1024}}$.</p><p><strong>d)</strong> $3+3$ iki parçalı graf yalnızca <strong>$K_{3,3}$</strong> olduğunda (tüm $3 \\times 3 = 9$ kenar mevcutsa) düzlemsel değildir. Olasılık: $1 - \\frac{1}{2^9} = \\mathbf{\\frac{511}{512}}$.</p>",
+      "ref": "CSE 222 · Spring 2024 Midterm (25/04/2024), P6"
+    },
+    {
+      "id": "fin-2024-p1",
+      "type": "open",
+      "group": "2024-final",
+      "topics": ["network-flows"],
+      "exam": "final",
+      "lang": "en",
+      "label": "2024 Bahar Finali · P1 (20 puan)",
+      "number": "P1",
+      "points": 20,
+      "paper": "exams/archive/final/dm2-24-final-exam-sol-clean.pdf#page=1",
+      "summary": "Akış ağında geri kenar kullanan artırıcı yol (+2) ile maksimum akışa ulaşma ve Min-Cut ispatı",
+      "stem": "A flow network with initial flow of value 10 is given. (a) Draw the residual graph and find out whether the flow can be increased, (b) Update the flow accordingly, (c) Show that it is indeed a maximum flow.",
+      "hints": [
+        "Alt-sol kenardan $s \\to$ alt-sol (kalan 2) üzerinden orta-sağa ($3$ kalan), oradan <strong>üst-sola</strong> (0/2 kenarından $2$ ileri), üst-sağa ($4$ kalan) ve $t$'ye ($4$ kalan) giden artırıcı yolu izle!"
+      ],
+      "solutionHtml": "<p><strong>(a)</strong> Artık grafta $s \\to$ alt-sol ($2$) $\\to$ orta-sağ ($3$) $\\to$ üst-sol ($2$) $\\to$ üst-sağ ($4$) $\\to t$ ($4$) artırıcı yolu bulunur; darboğaz kapasite $\\Delta = \\mathbf{2}$'dir.<br><strong>(b)</strong> Bu yol boyunca akış $+2$ artırılır: $5/7 \\to 7/7$, $3/6 \\to 5/6$, $0/2 \\to 2/2$, $2/6 \\to 4/6$, $2/6 \\to 4/6$. Yeni toplam akış $10 + 2 = \\mathbf{12}$ olur.<br><strong>(c)</strong> Güncellenmiş artık grafta $s$ ile orta-sol düğüm kümesi $P$ dışına çıkan tüm ileri kenarlar doygun ($2/2, 7/7, 3/3$) olduğu için kesit kapasitesi $0$ artık kapasite bırakır $\\implies F = 12$ maksimumdur.</p>",
+      "ref": "CSE 222 · Spring 2024 Final (10/06/2024), P1"
+    },
+    {
+      "id": "fin-2024-p2",
+      "type": "open",
+      "group": "2024-final",
+      "topics": ["network-flows"],
+      "exam": "final",
+      "lang": "en",
+      "label": "2024 Bahar Finali · P2 (20 puan)",
+      "number": "P2",
+      "points": 20,
+      "paper": "exams/archive/final/dm2-24-final-exam-sol-clean.pdf#page=1",
+      "summary": "Uluslararası konferans oturma düzeninin (8 İtalyan, 8 Alman, 5 Fransız, 5 Türk → 4 masa) akış ağına modellenmesi",
+      "stem": "In an international conference, there are 8 Italians, 8 Germans, 5 French and 5 Turkish attendees. They will be seated at 4 tables having 5, 5, 8, 8 chairs. The organizer wants to seat at most 2 people from the same country at each table. a) Formulate this problem as a network flow problem. b) If it is possible find such an arrangement, otherwise prove why it is impossible.",
+      "hints": [
+        "Kaynak $s \\to$ 4 ülke düğümü (kapasiteler 8, 8, 5, 5) $\\to$ her ülke-masa çifti arası kapasite 2 $\\to$ 4 masa düğümü $\\to t$ (kapasiteler 5, 5, 8, 8)."
+      ],
+      "solutionHtml": "<p><strong>a) Akış Ağı Modeli:</strong></p><ul><li>$s \\to \\{I, G, F, T\\}$ kenarları kapasiteleri: $8, 8, 5, 5$ (toplam $26$ kişi).</li><li>Her ülkeden her masaya ($4 \\times 4 = 16$ kenar) kapasitesi <strong>2</strong> olan yönlü kenarlar (aynı ülkeden masada en çok 2 kişi kısıtı).</li><li>$\\{M_1, M_2, M_3, M_4\\} \\to t$ kenarları kapasiteleri: $5, 5, 8, 8$ (toplam $26$ sandalye).</li></ul><p><strong>b) Mümkündür!</strong> Örnek geçerli oturma düzeni (maksimum akış $= 26$):</p><ul><li>$M_1$ (5): 2 İtalyan, 2 Alman, 1 Fransız</li><li>$M_2$ (5): 2 İtalyan, 2 Alman, 1 Türk</li><li>$M_3$ (8): 2 İtalyan, 2 Alman, 2 Fransız, 2 Türk</li><li>$M_4$ (8): 2 İtalyan, 2 Alman, 2 Fransız, 2 Türk</li></ul>",
+      "ref": "CSE 222 · Spring 2024 Final (10/06/2024), P2"
+    },
+    {
+      "id": "fin-2024-p3",
+      "type": "open",
+      "group": "2024-final",
+      "topics": ["planar-graphs"],
+      "exam": "final",
+      "lang": "en",
+      "label": "2024 Bahar Finali · P3 (10 puan)",
+      "number": "P3",
+      "points": 10,
+      "paper": "exams/archive/final/dm2-24-final-exam-sol-clean.pdf#page=1",
+      "summary": "8 düğümlü Hamilton grafının kiriş çakışma grafıyla düzlemsellik testi",
+      "stem": "a) Is the given 8-vertex graph (outer Hamiltonian cycle a–b–c–d–e–f–g–h–a with chords af, bf, cf, df, hc, gc, ce) planar? (YES / NO) b) Why / why not?",
+      "hints": [
+        "Çember üzerindeki kirişleri düğüm, birbirini çaprazlayan kirişleri kenar yapan çakışma grafını kur: iki parçalı mı?"
+      ],
+      "solutionHtml": "<p><strong>a) YES (Evet, düzlemseldir).</strong></p><p><strong>b)</strong> Dışarıda $a-b-c-d-e-f-g-h-a$ Hamilton döngüsü vardır. Kirişlerin çakışma (kesişme) grafını kurduğumuzda:</p><ul><li>İçe alınabilecek küme: $\\{af, bf, cf, df\\}$ (hepsi $f$'de birleştiği için kendi aralarında kesişmezler!).</li><li>Dışa alınabilecek küme: $\\{hc, gc, ce\\}$ (hepsi $c$'de birleştiği için kendi aralarında kesişmezler!).</li></ul><p>Çakışma grafı <strong>iki parçalı (bipartite)</strong> olduğundan bir grup içe, diğer grup dışa çizilir ve hiçbir kenar kesişmez.</p>",
+      "ref": "CSE 222 · Spring 2024 Final (10/06/2024), P3"
+    },
+    {
+      "id": "fin-2024-p4",
+      "type": "open",
+      "group": "2024-final",
+      "topics": ["euler-and-hamilton"],
+      "exam": "final",
+      "lang": "en",
+      "label": "2024 Bahar Finali · P4 (20 puan)",
+      "number": "P4",
+      "points": 20,
+      "paper": "exams/archive/final/dm2-24-final-exam-sol-clean.pdf#page=2",
+      "summary": "Çinli Postacı Problemi — tek dereceli düğümlerin minimum ağırlıklı eşleştirmesi",
+      "stem": "A postman has to visit each edge and arrive at his starting point in the weighted graph while minimizing total cost. Find which edges will be visited twice and their total extra cost.",
+      "hints": [
+        "1) Derecesi tek olan 4 düğümü bul. 2) Bu 4 düğüm arasındaki en kısa yol uzunluklarını hesapla. 3) 3 olası tam eşleştirmeden en ucuzunu seç."
+      ],
+      "solutionHtml": "<p>1) Grafta tam <strong>4 adet tek dereceli düğüm</strong> vardır (üst, sol, sağ, alt).<br>2) Bu 4 düğüm arasındaki en kısa yol uzunlukları $K_4$ üzerinde: üst–sol $= 2$, alt–sağ $= 4$, üst–sağ $= 4$, sol–alt $= 6$, üst–alt $= 5$, sol–sağ $= 3$ (sınav çözüm diyagramı).<br>3) Üç tam eşleştirme maliyeti: $6 + 1 = 7$ (veya $6+4$), $5 + 3 = 8$, ve en ucuzu <strong>$2 + 4 = 6$</strong>! Dolayısıyla (üst–sol, ağırlık $1+1=2$) ve (alt–sağ, ağırlık $2+1+1=4$) en kısa yollarındaki kenarlar iki kez geçilir; toplam ek maliyet <strong>6</strong>'dır.</p>",
+      "ref": "CSE 222 · Spring 2024 Final (10/06/2024), P4"
+    },
+    {
+      "id": "fin-2024-p5",
+      "type": "open",
+      "group": "2024-final",
+      "topics": ["graph-coloring"],
+      "exam": "final",
+      "lang": "en",
+      "label": "2024 Bahar Finali · P5 (10 puan)",
+      "number": "P5",
+      "points": 10,
+      "paper": "exams/archive/final/dm2-24-final-exam-sol-clean.pdf#page=2",
+      "summary": "8 düğümlü grafta GreedyColor algoritması ile 4 renkli boyama tablosu",
+      "stem": "Use the GreedyColor algorithm to color the given 8-vertex graph (A–H) with 4 colors (1:Blue, 2:Red, 3:Yellow, 4:Green) by choosing a permutation of vertices and assigning the smallest available color to each.",
+      "hints": [
+        "Her adımda seçtiğin düğümün yalnızca <em>daha önce boyanmış</em> komşularına bak ve kullanılmamış en küçük renk kodunu yaz."
+      ],
+      "solutionHtml": "<p>Örnek sıralama (Dr. Murat Ak'ın çözümü): <code>H, F, D, E, A, C, G, B</code>.<br>Atanan renkler: <code>H:1(B), F:2(R), D:1(B), E:3(Y), A:3(Y), C:2(R), G:4(G), B:3(Y)</code>.<br>Her komşu çiftinin farklı renk aldığı doğrulanır ve en fazla 4 renk kullanılır.</p>",
+      "ref": "CSE 222 · Spring 2024 Final (10/06/2024), P5"
+    },
+    {
+      "id": "fin-2024-p6",
+      "type": "open",
+      "group": "2024-final",
+      "topics": ["graph-coloring"],
+      "exam": "final",
+      "lang": "en",
+      "label": "2024 Bahar Finali · P6 (10 puan)",
+      "number": "P6",
+      "points": 10,
+      "paper": "exams/archive/final/dm2-24-final-exam-sol-clean.pdf#page=2",
+      "summary": "İki ayrık $K_4$ arasına kromatik sayıyı 4'te tutarak en fazla kaç kenar eklenebilir?",
+      "stem": "Suppose you have two copies of $K_4$ side by side and you will draw some more edges between them to get a larger single simple graph. At most how many more edges can you draw between them so that the chromatic number of the final graph turns out to be 4?",
+      "hints": [
+        "Her iki $K_4$ de kendi içinde 4 farklı rengi ($R, G, B, Y$) kullanmak zorundadır. İki kopya arasında yalnızca farklı renkteki düğümleri bağlayabilirsin!"
+      ],
+      "solutionHtml": "<p>Her $K_4$ kendi içinde 4 farklı renk ($R, G, B, Y$) kullanmak zorundadır. Son grafın da 4 renkle boyanabilmesi için, iki $K_4$ arasında yalnızca <strong>farklı renklere sahip</strong> düğümler arasına kenar çizebiliriz (aynı renkteki iki düğüm bağlanamaz).</p><p>İlk $K_4$'teki 4 düğümün her biri, ikinci $K_4$'te kendi renginden farklı olan <strong>3</strong> düğüme bağlanabilir. Dolayısıyla en fazla $4 \\times 3 = \\mathbf{12}$ yeni kenar eklenebilir.</p>",
+      "ref": "CSE 222 · Spring 2024 Final (10/06/2024), P6"
+    },
+    {
+      "id": "fin-2024-p7",
+      "type": "open",
+      "group": "2024-final",
+      "topics": ["graph-coloring"],
+      "exam": "final",
+      "lang": "en",
+      "label": "2024 Bahar Finali · P7 (10 puan)",
+      "number": "P7",
+      "points": 10,
+      "paper": "exams/archive/final/dm2-24-final-exam-sol-clean.pdf#page=2",
+      "summary": "Silme–büzme (deletion–contraction) ile kromatik polinom hesaplama",
+      "stem": "Write the chromatic polynomial $p_G(k)$ of the 5-vertex graph consisting of a 4-cycle $C_4$ plus one extra vertex connected to two adjacent vertices of the 4-cycle (i.e., a $C_4$ sharing one edge with a triangle $C_3$, plus/minus the specific bridge shown on the exam sheet — specifically a $C_4$ with a pendant triangle sharing an edge).",
+      "hints": [
+        "Ortak kenarı paylaşmayan bir üçgen kenarı üzerinde silme–büzme $p_G(k) = p_{G-e}(k) - p_{G \\circ e}(k)$ uygula veya önce $C_4$'ü boyayıp yeni düğümün 2 komşusunun farklı renkli olduğunu kullan!"
+      ],
+      "solutionHtml": "<p>Graf, bir $C_4$ karesi ve karenin birbirine komşu iki köşesine bağlı 5. düğümden (bir kenarı ortak üçgen + kare) oluşur.</p><p><strong>Kısa yol:</strong> Önce $C_4$'ü $p_{C_4}(k) = k(k-1)(k^2 - 3k + 3)$ farklı şekilde boya. 5. düğümün bağlandığı 2 düğüm aralarında kenar olduğu için daima <strong>farklı</strong> renklidir; dolayısıyla 5. düğüm için her zaman tam $(k - 2)$ renk seçeneği kalır!</p><p>$$p_G(k) = (k - 2)\\,p_{C_4}(k) = k(k - 1)(k - 2)(k^2 - 3k + 3)$$</p><p>(Dr. Murat Ak'ın çözümünde aynı sonuç doğrudan silme–büzme ile türetilmiştir.)</p>",
+      "ref": "CSE 222 · Spring 2024 Final (10/06/2024), P7"
+    },
+    {
+      "id": "fin-2022-p5",
+      "type": "open",
+      "group": "eski-sinavlar",
+      "topics": ["graph-basics"],
+      "exam": "final",
+      "lang": "en",
+      "label": "2022 Güz Finali · P5b (CSE 221)",
+      "number": "P5b",
+      "points": 15,
+      "paper": "exams/archive/final/dm2022fin.pdf#page=2",
+      "summary": "6-düzenli 100 düğümlü grafta 2 uzunluklu basit yol sayısı",
+      "stem": "In a 6-regular graph with 100 vertices, how many paths of length 2 are there? (Count paths visiting 2 edges and 3 vertices, e.g. u-t-w.)",
+      "hints": [
+        "Her 2 uzunluklu basit yol, ortadaki tek bir düğüm $t$ ve onun iki farklı komşusu $\\{u, w\\}$ ile benzersiz biçimde belirlenir."
+      ],
+      "solutionHtml": "<p>Her $v$ düğümü ortada olmak üzere, $d(v) = 6$ komşusundan seçilen her $\\binom{6}{2} = 15$ farklı çift bir 2-uzunluklu basit yol oluşturur. 100 düğümün tamamı toplandığında: $100 \\times \\binom{6}{2} = 100 \\times 15 = \\mathbf{1500}$ yol vardır.</p>",
+      "ref": "CSE 221 · Fall 2022 Final (04/01/2023), P5b"
+    },
+    {
+      "id": "resit-2020-p4",
+      "type": "open",
+      "group": "eski-sinavlar",
+      "topics": ["planar-graphs", "graph-basics"],
+      "exam": "butunleme",
+      "lang": "en",
+      "label": "2020 Güz Bütünleme · P4 (20 puan)",
+      "number": "P4",
+      "points": 20,
+      "paper": "exams/archive/final/dm-2020F-resit.pdf#page=1",
+      "summary": "4-düzenli, iki parçalı ve düzlemsel olmayan bir graf çizip düzlemsel olmadığını kanıtlama",
+      "stem": "a) Draw a graph that is 4-regular, bipartite and not planar. b) Show that your graph is indeed not planar.",
+      "hints": [
+        "En küçük 4-düzenli tam iki parçalı graf nedir? ($K_{4,4}$!) Üçgensiz düzlemsel kenar sınırı $e \\le 2n - 4$'ü kontrol et."
+      ],
+      "solutionHtml": "<p><strong>a)</strong> $K_{4,4}$: 4'er düğümlü iki parçadan oluşur; her düğümün derecesi $4$ (4-düzenli), parça içinde kenar yok (iki parçalı), $n = 8$ ve $e = 16$.</p><p><strong>b)</strong> $K_{4,4}$ iki parçalı olduğu için üçgen içermez. Üçgensiz basit düzlemsel graflar $e \\le 2n - 4$ koşulunu sağlamalıdır. Burada $e = 16 &gt; 2(8) - 4 = 12$ olduğundan $K_{4,4}$ kesinlikle <strong>düzlemsel değildir</strong> (ayrıca $K_{3,3}$ altgrafını içerir).</p>",
+      "ref": "CSE 221 · Fall 2020 Resit (12/02/2021), P4"
+    },
+    {
+      "id": "al-basics-01",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["graph-basics"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Aşağıdaki derece dizilerinden hangisi basit (simple) bir yönsüz grafın derece dizisi OLAMAZ?",
+      "options": [
+        "3, 3, 2, 2, 2",
+        "4, 3, 3, 2, 2",
+        "4, 4, 3, 2, 2",
+        "2, 2, 2, 2, 2"
+      ],
+      "answer": 2,
+      "why": "Tokalaşma Lemması gereği derece toplamı çift olmalıdır: 4+4+3+2+2 = 15 tek sayıdır, dolayısıyla böyle bir graf var olamaz.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 10)"
+    },
+    {
+      "id": "al-basics-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["graph-basics"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Bir basit grafın komşuluk matrisi A olsun. A^3 matrisinin (i, j) girdisi neyi verir?",
+      "options": [
+        "v_i ile v_j arasındaki en kısa yolun uzunluğunu",
+        "v_i'den v_j'ye giden tam 3 uzunluklu basit yolların (paths) sayısını",
+        "v_i'den v_j'ye giden tam 3 uzunluklu yürüyüşlerin (walks) sayısını",
+        "v_i ve v_j'nin ortak komşu sayısını"
+      ],
+      "answer": 2,
+      "why": "Slayt 30 gereği (A^k)_{ij}, v_i'den v_j'ye tam k uzunluklu yürüyüşlerin (walks — tekrarlı düğüm/kenara izin veren) sayısını verir. Ortak komşu sayısı (A^2)_{ij}'dir.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 30)"
+    },
+    {
+      "id": "al-wct-01",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["walks-cycles-topsort"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "FindTopOrd(G) algoritması bir n düğümlü yönlü grafta t < n adım sonra durursa (artık giriş derecesi 0 düğüm kalmazsa) ne kanıtlanmış olur?",
+      "options": [
+        "Graf bağlantısızdır",
+        "Graf en az bir yönlü döngü (directed cycle) içerir",
+        "Graf iki parçalıdır",
+        "Grafın birden fazla topolojik sıralaması vardır"
+      ],
+      "answer": 1,
+      "why": "Slayt 19–20: Her çevrimsiz (DAG) yönlü grafta mutlaka d_in(v) = 0 olan düğüm vardır. Kalan altgrafta hiç d_in = 0 düğüm yoksa t < n ile durulur ve döngü olduğu kesinleşir.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 19–20)"
+    },
+    {
+      "id": "al-wct-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["walks-cycles-topsort"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "n = 4 düğümlü tüm etiketli basit grafların sayısı 2^6 = 64'tür. Peki izomorf olanlar tek sayıldığında (unlabeled) 4 düğümlü kaç farklı basit graf vardır?",
+      "options": [
+        "4",
+        "8",
+        "11",
+        "16"
+      ],
+      "answer": 2,
+      "why": "Slayt 23–24 tablosundan: T_2 = 2, T_3 = 4, T_4 = 11, T_5 = 34.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 23–24)"
+    },
+    {
+      "id": "al-sp-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["connectivity-shortest-paths"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Bir yönlü grafın güçlü bağlantılı bileşenleri (SCC) tek birer düğüme daraltıldığında (condensation graph) oluşan yeni graf her zaman hangi özelliğe sahiptir?",
+      "options": [
+        "Tam graftır (complete)",
+        "Çevrimsiz yönlü graftır (DAG) ve topolojik sıralanabilir",
+        "İki parçalıdır (bipartite)",
+        "Euler döngüsü içerir"
+      ],
+      "answer": 1,
+      "why": "Slayt 32: Eğer iki SCC arasında döngü olsaydı bu iki bileşendeki tüm düğümler birbirine ulaşabilir ve zaten tek bir SCC oluştururlardı; dolayısıyla indirgenmiş graf mutlaka DAG'dır.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 32)"
+    },
+    {
+      "id": "al-tree-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["trees-and-mst"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "14 düğümü ve 3 bağlantılı bileşeni olan çevrimsiz bir grafın (ormanın / forest) tam olarak kaç kenarı vardır?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "answer": 1,
+      "why": "k bileşenli bir ormandaki her ağaç bileşeni n_i - 1 kenar içerir; toplam kenar sayısı n - k = 14 - 3 = 11'dir.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 52)"
+    },
+    {
+      "id": "al-plan-01",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["planar-graphs"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Kuratowski Teoremine göre bir graf ancak ve ancak hangi iki grafın alt-bölmesini (subdivision) altgraf olarak içermiyorsa düzlemseldir?",
+      "options": [
+        "K_4 ve K_{2,3}",
+        "K_5 ve K_{3,3}",
+        "K_6 ve K_{3,4}",
+        "C_5 ve Petersen grafı"
+      ],
+      "answer": 1,
+      "why": "Slayt 68–69: K_5 ve K_{3,3} düzlemsel olmamanın iki temel engelidir (Kuratowski: subdivision; Wagner: minor).",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 68–70)"
+    },
+    {
+      "id": "al-plan-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["planar-graphs"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Her basit düzlemsel grafın ortalama derecesi için hangi ifade daima doğrudur?",
+      "options": [
+        "Ortalama derece en az 6'dır",
+        "Ortalama derece kesinlikle 6'dan küçüktür (ve dolayısıyla derecesi <= 5 olan en az bir düğüm vardır)",
+        "Ortalama derece en fazla 4'tür",
+        "Tüm düğümlerin derecesi 5'ten küçüktür"
+      ],
+      "answer": 1,
+      "why": "Slayt 66: e <= 3n - 6 olduğundan ortalama derece 2e/n <= 6 - 12/n < 6 olur. Tüm düğümler 5'ten küçük olmak zorunda değil (ör. yıldız grafında merkez derecesi n-1 olabilir), ama en az bir düğüm <= 5'tir.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 66)"
+    },
+    {
+      "id": "al-flow-01",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["network-flows"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Ford-Fulkerson algoritması sonlandığında, minimum kesit (P, P̄) kümesi son artık graftan (N_f) nasıl doğrudan okunur?",
+      "options": [
+        "P yalnızca {s} düğümünden oluşur",
+        "P, son artık grafta s'ten ulaşılabilen tüm düğümlerin kümesidir",
+        "P, kapasitesi en büyük kenarların uçlarıdır",
+        "P, hedef t'ye doğrudan komşu olmayan tüm düğümlerdir"
+      ],
+      "answer": 1,
+      "why": "Slayt 79–80: Artırıcı yol kalmadığında s'ten ulaşılabilen düğümler P kümesine alınır (t ∉ P). P'den P̄'ye giden tüm orijinal kenarlar tam dolu, geri dönenler ise sıfır akışlıdır; yani F = c(P, P̄).",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 78–80)"
+    },
+    {
+      "id": "al-flow-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["network-flows"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "İki parçalı eşleştirme (Marriage / Maximum Bipartite Matching) problemini akış ağına indirgerken s'ten sol gruba ve sağ gruptan t'ye konan kenarların kapasiteleri kaç seçilir?",
+      "options": [
+        "Her biri 1",
+        "Sol grup düğüm sayısı kadar",
+        "Her biri 2",
+        "Sonsuz (∞)"
+      ],
+      "answer": 0,
+      "why": "Slayt 77: Her kişinin en fazla 1 kişiyle eşleşebilmesi için s → sol ve sağ → t kenarlarının kapasitesi 1 seçilir.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 77)"
+    },
+    {
+      "id": "al-eh-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["euler-and-hamilton"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Fleury algoritmasıyla bir Euler döngüsü çizerken temel kural nedir?",
+      "options": [
+        "Her adımda ağırlığı en küçük kenarı seçmek",
+        "Başka geçerli kenar kaldığı sürece kalan altgrafta köprü (bridge) olan kenarı seçmemek",
+        "Her zaman derecesi en küçük komşuya gitmek",
+        "Ziyaret edilen düğümlere bir daha dönmemek"
+      ],
+      "answer": 1,
+      "why": "Slayt 85: Köprüyü erken geçip silersen grafın diğer tarafındaki ziyaret edilmemiş kenarlara geri dönemezsin; bu yüzden köprü yalnızca başka seçenek kalmadığında seçilir.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 85)"
+    },
+    {
+      "id": "al-col-01",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["graph-coloring"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Brooks Teoremine göre bağlantılı bir graf G, tam graf K_n veya tek döngü (odd cycle) değilse kromatik sayısı için hangi üst sınır geçerlidir?",
+      "options": [
+        "χ(G) <= Δ(G) - 1",
+        "χ(G) <= Δ(G)",
+        "χ(G) <= Δ(G) / 2",
+        "χ(G) <= 4"
+      ],
+      "answer": 1,
+      "why": "Slayt 96: Basit sınır χ(G) <= Δ(G) + 1'dir; Brooks Teoremi (1941) K_n ve tek döngüler dışındaki tüm bağlantılı graflarda sınırı χ(G) <= Δ(G) değerine indirir.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 96)"
+    },
+    {
+      "id": "al-col-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["graph-coloring"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Bir grafın silme–büzme (deletion–contraction) kromatik polinom formülü aşağıdakilerden hangisidir?",
+      "options": [
+        "p_G(k) = p_{G-e}(k) + p_{G∘e}(k)",
+        "p_G(k) = p_{G-e}(k) - p_{G∘e}(k)",
+        "p_G(k) = p_{G-e}(k) * p_{G∘e}(k)",
+        "p_G(k) = k * p_{G-e}(k) - p_{G∘e}(k)"
+      ],
+      "answer": 1,
+      "why": "Slayt 99: G-e boyamaları iki ayrık duruma ayrılır: e=(u,v) uçları farklı renkliyse G'nin geçerli boyaması, aynı renkliyse G∘e'nin geçerli boyamasıdır. Dolayısıyla p_{G-e} = p_G + p_{G∘e} => p_G = p_{G-e} - p_{G∘e}.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 99)"
+    },
+    {
+      "id": "al-np-01",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["complexity-np"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Aşağıdaki graf problemlerinden hangisi polinom zamanda (P sınıfında) ÇÖZÜLEBİLİR?",
+      "options": [
+        "Genel bir grafta Hamilton döngüsü olup olmadığını bulma",
+        "Genel bir grafta k boyutlu klik (CLIQUE) olup olmadığını bulma",
+        "Genel bir grafta 3-renklendirme olup olmadığını bulma",
+        "Genel bir grafta Euler döngüsü olup olmadığını bulma"
+      ],
+      "answer": 3,
+      "why": "Euler döngüsü testi yalnızca bağlantılılık ve tüm derecelerin çift olup olmadığını kontrol ederek O(n+m) sürede (P'de) çözülür; Hamilton, CLIQUE ve 3-Coloring NP-tamdır.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 82, 103–108)"
+    },
+    {
+      "id": "al-np-02",
+      "type": "mcq",
+      "group": "alistirma",
+      "topics": ["complexity-np"],
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Y ≤_p X (Y problemi X problemine polinom zamanda indirgenebiliyor) ve X ∈ P ise aşağıdakilerden hangisi kesinlikle doğrudur?",
+      "options": [
+        "Y ∈ P",
+        "Y ∉ P",
+        "Y, NP-tamdır",
+        "P ≠ NP olduğu kanıtlanır"
+      ],
+      "answer": 0,
+      "why": "Slayt 105: Y'yi polinom zamanda X'e dönüştürüp X'i polinom zamanda çözersek toplam süre polinom olur; dolayısıyla Y ∈ P kesinlikle doğrudur.",
+      "ref": "Alıştırma · CSE 222 slaytları (Slayt 105)"
+    }
+  ]
+}

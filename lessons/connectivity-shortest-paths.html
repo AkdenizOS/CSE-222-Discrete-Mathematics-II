@@ -1,0 +1,161 @@
+<style>
+.dijk-tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+.dijk-tbl th,.dijk-tbl td{padding:6px 8px;border:1px solid var(--border-strong);text-align:center}
+.dijk-tbl th{background:var(--stone-050);color:var(--fg)}
+.dijk-tbl td.is-pick{background:var(--ok-bg);color:var(--ok);font-weight:700}
+.dijk-tbl td.is-upd{background:var(--orange-100);color:var(--orange-700);font-weight:700}
+.dijk-tbl td.is-done{color:var(--fg-subtle);background:var(--bg)}
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Slayt 31–51 · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-allslides.pdf" target="_blank" rel="noopener noreferrer">İngilizce slaytlar (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/code/lecture-code/Graph.java" target="_blank" rel="noopener noreferrer">Graph.java ↗</a> · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/code/lecture-code/GraphM.c" target="_blank" rel="noopener noreferrer">GraphM.c ↗</a></span>
+  </div>
+  <h1>Bağlantılılık, BFS/DFS Keşfi ve En Kısa Yol (Dijkstra)</h1>
+  <p class="lead">Bağlantılı ve güçlü bağlantılı bileşenler, <code>L</code> listesini FIFO (BFS) veya LIFO (DFS) seçerek keşif, Dijkstra en kısa yol tablosu ve DAG'da $O(m)$ en kısa yol.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="baglantililik" data-min="5">
+  <h2>Bağlantılılık ve Güçlü Bağlantılı Bileşenler (SCC)</h2>
+  <p>Yönsüz bir grafta her iki düğüm arasında bir yol varsa graf <strong>bağlantılı (connected)</strong>, aksi hâlde <strong>bağlantılı bileşenlerine (connected components)</strong> ayrılır.</p>
+  <p>Yönlü bir grafta (digraph) $u$ ile $v$, hem $u$'dan $v$'ye hem de $v$'den $u$'ya yönlü yol varsa <strong>güçlü bağlantılıdır (strongly connected)</strong>. Bir digraph'ın güçlü bağlantılı bileşenlerini tek birer süper-düğüm olarak daraltırsak elde edilen graf her zaman <strong>çevrimsiz (DAG)</strong> olur ve topolojik sıralanabilir (Slayt 32).</p>
+
+  <div class="box box--rule"><span class="box__label">Teorem · Tek düğümden güçlü bağlantılılık testi (Slayt 40–41)</span>
+    <p>Bir $u \in V$ düğümü seç:</p>
+    <ul>
+      <li>$R^+(u)$: $u$'dan ulaşılabilen düğümler kümesi (normal grafta keşif).</li>
+      <li>$R^-(u)$: $u$'ya ulaşabilen düğümler kümesi (tüm kenar yönleri ters çevrilmiş $G^T$ grafında $u$'dan keşif).</li>
+    </ul>
+    <p>Graf <strong>ancak ve ancak $R^+(u) = V$ ve $R^-(u) = V$</strong> ise güçlü bağlantılıdır! Tüm çiftler yerine yalnızca 2 keşif yeterlidir.</p>
+  </div>
+</section>
+
+<section class="lsec" id="bfs-dfs" data-min="5">
+  <h2>Keşif algoritması: FIFO = BFS, LIFO = DFS</h2>
+  <p>Dersin slaytlarında (Slayt 33–38) ve hocanın derste yazdığı <code>Graph.java</code> dosyasında keşif algoritması tek bir liste $L$ ile tanımlanır. Yalnızca $L$'den hangi ucun seçildiği algoritmayı belirler:</p>
+  <ul>
+    <li><strong>FIFO (Queue — <code>L.get(0)</code>):</strong> <strong>Breadth-First Search (BFS)</strong>. Başlangıçtan $k$ kenar uzaktaki tüm düğümleri $k+1$ mesafedekilerden önce keşfeder. Ağırlıksız (veya tüm kenarları $1$ ağırlıklı) grafta <strong>en kısa yolu</strong> $O(n+m)$ zamanda bulur (Slayt 49–50).</li>
+    <li><strong>LIFO (Stack — <code>L.get(L.size()-1)</code>):</strong> <strong>Depth-First Search (DFS)</strong>. Keşfedilmemiş komşu buldukça derine iner; komşusu kalmayan düğümü $L$'den çıkarır.</li>
+  </ul>
+
+  <div class="box box--intuition"><span class="box__label">Dersteki kod bağlantısı (<code>Graph.java</code>)</span>
+    <p><code>resources/code/lecture-code/Graph.java</code> içindeki <code>canReach(from, to)</code> metodunda tek satırı değiştirerek — <code>L.get(0)</code> yerine <code>L.get(L.size()-1)</code> — BFS'ten DFS'e geçildiğini görebilirsin. İkisi de ulaşılabilirlik kümesi $R^+(u)$ için aynı sonucu verir ama ziyaret sırası tamamen farklıdır.</p>
+  </div>
+
+  <div class="quiz" id="cse222-sp-q1">
+    <p class="quiz__q">Bir yönlü grafın güçlü bağlantılı (strongly connected) olup olmadığını test etmek için kaç kez BFS/DFS çalıştırmak yeterlidir?</p>
+    <button class="quiz__opt">1 kez (rastgele bir düğümden normal grafta)<span class="why">Tek keşif yalnızca $R^+(u) = V$ olduğunu kanıtlar; diğer düğümlerin $u$'ya dönebildiğini garanti etmez.</span></button>
+    <button class="quiz__opt" data-correct>2 kez (aynı $u$ düğümünden önce $G$'de, sonra kenarları ters çevrilmiş $G^T$'de)<span class="why">$R^+(u) = V$ ve $R^-(u) = V$ ise herhangi $x, y$ için $x \leadsto u \leadsto y$ yolu mevcuttur!</span></button>
+    <button class="quiz__opt">$n$ kez (her düğümden birer kez)<span class="why">$n$ kez çalıştırmak doğru sonuç verir ama gereksizdir; $O(n(n+m))$ yerine 2 keşif ile $O(n+m)$ yeterlidir.</span></button>
+    <button class="quiz__opt">$n^2$ kez (her çift için)<span class="why">Her çift için ayrı aramaya gerek yoktur.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="dijkstra" data-min="7">
+  <h2>Dijkstra Algoritması ve Sınav Tablosu</h2>
+  <p><strong>Dijkstra algoritması</strong>, kenar ağırlıkları <strong>negatif olmayan ($w(e) &gt; 0$)</strong> bir grafta bir kaynak düğüm $s$'ten diğer tüm düğümlere en kısa yolları bulur (Slayt 45–48). Algoritma kesinleşmiş düğümler kümesi $S$'yi her adımda bir düğüm büyütür:</p>
+  <ol>
+    <li>Başlangıçta $d(s) = 0$, diğer tüm $v$ için $d(v) = \infty$, $S = \emptyset$.</li>
+    <li>$V \setminus S$ içinden şu anki $d(u)$ değeri <strong>en küçük</strong> olan $u$'yu seç ve $S$'ye ekle.</li>
+    <li>$u$'nun her komşusu $v \notin S$ için <em>gevşetme (relaxation)</em> uygula: $d(v) \leftarrow \min\big(d(v),\; d(u) + w(u, v)\big)$.</li>
+  </ol>
+
+  <div class="box box--trap"><span class="box__label">Sınav tuzağı · Negatif kenarlar!</span>
+    <p>Dijkstra, bir düğüm $S$'ye alındığında mesafesinin artık <em>asla kısalmayacağını</em> varsayar. Negatif ağırlıklı bir kenar varsa bu varsayım bozulur ve Dijkstra yanlış sonuç üretebilir. (Negatif kenarsız graflarda zaman karmaşıklığı temel dizide $O(n^2)$, öncelik kuyruğu ile $O((n+m)\log n)$.)</p>
+  </div>
+
+  <p>Aşağıdaki adımlayıcı, 2025 Vize P6'daki Isparta başlangıçlı Batı Akdeniz–Ege alt haritası üzerinde gerçek Dijkstra algoritmasını çalıştırarak her satırdaki mesafe güncellemelerini gösterir:</p>
+  <div id="dijkstra-stepper"></div>
+
+  <div data-exam-ref="mt-2025-p6"></div>
+  <div class="box box--example"><span class="box__label">Örnek</span><p>A’dan C’ye doğrudan gitmek 9 birim sürsün. A–B yolu 2, B–C yolu 3 birimse B işlenirken C’nin geçici uzaklığı $9$ yerine $2+3=5$ olur.</p></div>
+</section>
+
+<section class="lsec" id="dag-sp" data-min="4">
+  <h2>Özel durum: Çevrimsiz yönlü graflarda (DAG) en kısa yol</h2>
+  <p>Graf çevrimsiz (DAG) ise Dijkstra'ya bile gerek yoktur (Slayt 51)! Önce $O(n+m)$ zamanda bir <strong>topolojik sıralama</strong> buluruz, ardından düğümleri bu topolojik sırayla gezip çıkan kenarlarını tek bir kez gevşetiriz. Toplam süre $O(n+m)$ olur ve <strong>negatif kenar ağırlıkları olsa bile</strong> doğru çalışır!</p>
+
+  <div class="quiz" id="cse222-sp-q2">
+    <p class="quiz__q">Kenar ağırlıkları arasında negatif sayılar bulunan, ancak hiç döngü içermeyen (DAG) bir yönlü grafta en kısa yolları en hızlı nasıl bulursun?</p>
+    <button class="quiz__opt">Dijkstra algoritması ile $O(n^2)$ zamanda<span class="why">Negatif kenar ağırlıkları Dijkstra'nın açgözlü (greedy) varsayımını bozar.</span></button>
+    <button class="quiz__opt">BFS ile $O(n+m)$ zamanda<span class="why">BFS yalnızca tüm kenar ağırlıkları eşit (ör. 1) olduğunda en kısa yolu verir.</span></button>
+    <button class="quiz__opt" data-correct>Topolojik sıralama yapıp düğümleri bu sırayla birer kez gevşeterek $O(n+m)$ zamanda<span class="why">DAG'da her düğüme giren tüm kenarlar kendisinden önceki düğümlerden geldiği için tek geçişte ve negatif ağırlıklarla bile kesin en kısa yol bulunur.</span></button>
+    <button class="quiz__opt">Prim algoritması ile<span class="why">Prim en küçük tarama ağacı (MST) bulur; kaynak düğümden en kısa yolları garanti etmez.</span></button>
+  </div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  const cities = ["Isparta", "Burdur", "Afyon", "Antalya", "Denizli", "Uşak", "Muğla"];
+  const adj = {
+    Isparta: [["Burdur", 3], ["Afyon", 18], ["Antalya", 22]],
+    Burdur: [["Isparta", 3], ["Antalya", 17], ["Denizli", 16], ["Uşak", 25]],
+    Afyon: [["Isparta", 18], ["Uşak", 15]],
+    Antalya: [["Isparta", 22], ["Burdur", 17], ["Muğla", 34]],
+    Denizli: [["Burdur", 16], ["Muğla", 14], ["Uşak", 15]],
+    Uşak: [["Burdur", 25], ["Afyon", 15], ["Denizli", 15]],
+    Muğla: [["Antalya", 34], ["Denizli", 14]]
+  };
+
+  const dist = {};
+  cities.forEach(c => dist[c] = Infinity);
+  dist["Isparta"] = 0;
+  const settled = new Set();
+  const rows = [];
+  const frames = [];
+
+  while (settled.size < cities.length) {
+    let best = null;
+    for (const c of cities) {
+      if (!settled.has(c) && (best === null || dist[c] < dist[best])) best = c;
+    }
+    settled.add(best);
+    const updated = new Set();
+    const notes = [];
+    for (const [nb, w] of adj[best]) {
+      if (!settled.has(nb) && dist[best] + w < dist[nb]) {
+        const old = dist[nb] === Infinity ? "∞" : dist[nb];
+        dist[nb] = dist[best] + w;
+        updated.add(nb);
+        notes.push(`${nb}: ${old}→${dist[nb]}`);
+      }
+    }
+    rows.push({ pick: best, snapshot: { ...dist }, settled: new Set(settled), updated });
+    frames.push({
+      rows: rows.map(r => r),
+      pick: best,
+      caption: `<strong>Adım ${rows.length} — ${best} seçildi ($d=${dist[best]}$):</strong> ` +
+        (notes.length ? `Güncellenenler: ${notes.join(", ")}.` : "Daha kısa bir yol bulunmadı.")
+    });
+  }
+
+  const el = document.getElementById("dijkstra-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Dijkstra En Kısa Yol Tablosu (Başlangıç: Isparta)",
+      frames,
+      render(f, idx, stage) {
+        const head = `<tr><th>Seçilen ($S$)</th>${cities.slice(1).map(c => `<th>${c}</th>`).join("")}</tr>`;
+        const body = f.rows.map((r, ri) => {
+          const isLast = ri === f.rows.length - 1;
+          const cells = cities.slice(1).map(c => {
+            const val = r.snapshot[c] === Infinity ? "∞" : r.snapshot[c];
+            let cls = "";
+            if (isLast && r.updated.has(c)) cls = "is-upd";
+            else if (c === r.pick) cls = "is-pick";
+            else if (r.settled.has(c)) cls = "is-done";
+            return `<td class="${cls}">${val}</td>`;
+          }).join("");
+          return `<tr><td><strong>${r.pick}</strong> (${r.snapshot[r.pick]})</td>${cells}</tr>`;
+        }).join("");
+        stage.innerHTML = `<div style="overflow-x:auto"><table class="dijk-tbl"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+      }
+    });
+  }
+})();
+</script>

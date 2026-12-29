@@ -1,0 +1,92 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Slayt 61–71, 92 · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-allslides.pdf" target="_blank" rel="noopener noreferrer">İngilizce slaytlar (PDF) ↗</a></span>
+  </div>
+  <h1>Düzlemsel Graflar, Euler Formülü ve Kuratowski Teoremi</h1>
+  <p class="lead">Kenarları kesişmeden çizilebilen graflar, Euler yüz formülü ($n - e + f = 2$), kenar üst sınırları ($3n-6$ ve $2n-4$), $K_5$ / $K_{3,3}$ engelleri ve Hamilton döngüsüyle düzlemsellik testi.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="euler-formulu" data-min="6">
+  <h2>Düzlemsellik, Yüzler (Faces) ve Euler Formülü</h2>
+  <p>Bir graf düzlemde hiçbir iki kenarı (uç düğümleri dışında) kesişmeden çizilebiliyorsa <strong>düzlemsel (planar)</strong> olarak adlandırılır. Düzlemsel bir çizim, düzlemi <strong>yüzlere (faces / regions)</strong> böler — en dıştaki sonsuz bölge de $1$ yüz sayılır!</p>
+
+  <div class="box box--rule"><span class="box__label">Teorem · Euler Formülü (Slayt 64)</span>
+    <p>Bağlantılı bir düzlemsel grafın $n$ düğümü, $e$ kenarı ve düzlemsel çiziminde $f$ yüzü varsa:</p>
+    $$n - e + f = 2 \quad \Longleftrightarrow \quad f = e - n + 2$$
+    <p><em>Not:</em> Grafın $c$ bağlantılı bileşeni varsa formül $n - e + f = 1 + c$ olur.</p>
+  </div>
+
+  <div class="box box--example"><span class="box__label">Hızlı uygulama · 3-düzenli 8 düğümlü düzlemsel graf (2024 Vize P6b)</span>
+    <p>Çizmeye gerek yok! $3$-düzenli olduğu için $2e = 3 \times 8 = 24 \implies e = 12$. Euler formülünden: $f = e - n + 2 = 12 - 8 + 2 = 6$ bölge (küp grafı tam olarak bu örnektir!).</p>
+  </div>
+  <div class="box box--intuition"><span class="box__label">Sezgi</span><p>Kâğıda bir kare çiz. İç bölge ve dış bölge iki yüz oluşturur. Bir köşegen eklemek hem kenar hem yüz sayısını bir artırır. Bu yüzden $n-e+f$ sabit kalır.</p></div>
+</section>
+
+<section class="lsec" id="kenar-sinirlari" data-min="6">
+  <h2>Kenar üst sınırları: $e \le 3n - 6$ ve üçgensiz $e \le 2n - 4$</h2>
+  <p>Basit bir bağlantılı düzlemsel grafta ($n \ge 3$, $f &gt; 1$) her yüzün sınırı en az $3$ kenardan oluşur (üçgen). Her kenar en fazla $2$ yüzün sınırında yer aldığı için $3f \le 2e$ olur. Bunu Euler formülü $f = e - n + 2$ içine koyduğumuzda iki çok güçlü eşitsizlik elde ederiz (Slayt 65–66):</p>
+
+  <div class="box box--rule"><span class="box__label">Düzlemsel Graf Kenar Sınırları</span>
+    <ul>
+      <li><strong>Genel basit düzlemsel graf ($n \ge 3$):</strong> $e \le 3n - 6$.</li>
+      <li><strong>Üçgen içermeyen (ör. iki parçalı) basit düzlemsel graf ($n \ge 3$):</strong> Her yüz en az $4$ kenarla çevrili olduğundan $4f \le 2e \implies e \le 2n - 4$.</li>
+      <li><strong>Ortalama derece sonucu:</strong> $\overline{d} = \frac{2e}{n} \le 6 - \frac{12}{n} &lt; 6$. Dolayısıyla her basit düzlemsel grafta <strong>derecesi en fazla $5$ olan en az bir düğüm vardır</strong>!</li>
+    </ul>
+  </div>
+
+  <div class="box box--trap"><span class="box__label">Sınav tuzağı · İki meşhur düzlemsel olmayan graf</span>
+    <ul>
+      <li><strong>$K_5$:</strong> $n = 5, e = 10$. Sınır $3(5) - 6 = 9$, ama $10 &gt; 9$ → <strong>Düzlemsel değil!</strong></li>
+      <li><strong>$K_{3,3}$ (3 ev – 3 altyapı):</strong> $n = 6, e = 9$. $3(6)-6 = 12$ sınırı bozulmaz! Ama $K_{3,3}$ iki parçalı olduğu için <em>üçgen içermez</em>; dolayısıyla $e \le 2n - 4 = 8$ sınırı geçerlidir. $9 &gt; 8$ → <strong>Düzlemsel değil!</strong></li>
+    </ul>
+    <p><em>Dikkat:</em> $e \le 3n - 6$ sağlaması grafın düzlemsel olduğunu <strong>kanıtlamaz</strong> (gerek koşuldur, yeter koşul değildir — $K_{3,3}$ bunun kanıtıdır!).</p>
+  </div>
+
+  <div data-exam-ref="mt-2025-p2"></div>
+  <div data-exam-ref="mt-2024-p6"></div>
+
+  <div class="quiz" id="cse222-plan-q1">
+    <p class="quiz__q">$n = 8$ düğümlü, üçgen içermeyen basit bir düzlemsel grafın en fazla kaç kenarı olabilir?</p>
+    <button class="quiz__opt">18<span class="why">$3(8) - 6 = 18$ üçgenlere izin verilen genel sınırdır.</span></button>
+    <button class="quiz__opt" data-correct>12<span class="why">Üçgensiz düzlemsel graflarda $4f \le 2e$ ve $n-e+f=2$ birleşince $e \le 2n - 4 = 2(8) - 4 = 12$ olur (ör. küp grafı $Q_3$).</span></button>
+    <button class="quiz__opt">16<span class="why">$K_{4,4}$ grafının 16 kenarı vardır ama $K_{3,3}$ altgrafı içerdiğinden düzlemsel değildir.</span></button>
+    <button class="quiz__opt">10<span class="why">12 kenarlı üçgensiz düzlemsel graf (küp) mevcuttur.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="kuratowski-wagner" data-min="5">
+  <h2>Kuratowski &amp; Wagner Teoremleri (Alt-bölme ve Minörler)</h2>
+  <p>Bir kenarın ortasına derecesi 2 olan yeni düğümler eklemeye <strong>alt-bölme (subdivision)</strong>; bir kenarı uçlarını birleştirerek yok etmeye ise <strong>kenar büzme (edge contraction)</strong> denir (Slayt 68–70). Kenar/düğüm silme ve kenar büzme işlemleriyle $G$'den $H$ elde edilebiliyorsa $H$, $G$'nin bir <strong>minörüdür (minor)</strong>.</p>
+
+  <div class="box box--rule"><span class="box__label">Kesin Karakterizasyon</span>
+    <ul>
+      <li><strong>Kuratowski Teoremi:</strong> Bir graf <em>ancak ve ancak</em> $K_5$ veya $K_{3,3}$'ün bir <strong>alt-bölmesini (subdivision)</strong> altgraf olarak içermiyorsa düzlemseldir.</li>
+      <li><strong>Wagner Teoremi:</strong> Bir graf <em>ancak ve ancak</em> $K_5$ veya $K_{3,3}$'ü <strong>minör</strong> olarak içermiyorsa düzlemseldir.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lsec" id="hamilton-planarity" data-min="5">
+  <h2>Hamilton döngüsü üzerinden düzlemsellik testi (2024 Final P3!)</h2>
+  <p>Slayt 92 ve 2024 Final P3'te çok zarif bir pratik test kullanılır: Eğer grafın tüm düğümlerinden geçen bir <strong>Hamilton döngüsü</strong> varsa, bu döngüyü bir çember olarak çiz. Geriye kalan tüm kenarlar bu çemberin <strong>kirişleri (chords)</strong> olur.</p>
+  <ol>
+    <li>Her kiriş çemberin ya <strong>içine</strong> ya da <strong>dışına</strong> çizilebilir.</li>
+    <li>Çember üzerinde uçları birbirini kesen (çaprazlayan) iki kiriş aynı tarafa (ikisi birden içe veya ikisi birden dışa) çizilemez!</li>
+    <li>Kirişleri düğüm, birbirini çaprazlayan kiriş çiftlerini kenar yapan bir <em>çakışma grafı (overlap graph)</em> kur.</li>
+    <li>Bu çakışma grafı <strong>iki parçalı (bipartite / 2-renkli)</strong> ise bir renk içe, diğer renk dışa konur → graf <strong>düzlemseldir</strong>; tek döngü varsa → <strong>düzlemsel değildir</strong>!</li>
+  </ol>
+
+  <div data-exam-ref="fin-2024-p3"></div>
+
+  <div class="quiz" id="cse222-plan-q2">
+    <p class="quiz__q">10 düğümlü bir Hamilton grafında çember dışındaki 5 kirişten 3 tanesi ikili olarak birbirini çaprazlıyor (bir üçgen oluşturuyor). Bu graf düzlemsel midir?</p>
+    <button class="quiz__opt">Evet, çünkü $e = 15 \le 3(10) - 6 = 24$<span class="why">$e \le 3n - 6$ yalnızca gerek koşuldur; yeter koşul değildir!</span></button>
+    <button class="quiz__opt" data-correct>Hayır, çünkü 3 kirişin her biri diğer ikisiyle çakışıyorsa yalnızca 2 bölge (iç/dış) yetmez<span class="why">Kiriş çakışma grafında $C_3$ (tek döngü) oluştuğu için 2-renklendirilemez; dolayısıyla kirişler kesişmeden iç/dış olarak yerleştirilemez.</span></button>
+    <button class="quiz__opt">Belirlenemez; düğüm derecelerine bakılmalıdır<span class="why">Çakışma grafı 2-renkli değilse o Hamilton döngüsü üzerinden (ve aslında topolojik olarak) kesinlikle düzlemsel çizim yoktur.</span></button>
+  </div>
+</section>
+
+</article>

@@ -1,0 +1,74 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Slayt 103–108 · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-allslides.pdf" target="_blank" rel="noopener noreferrer">İngilizce slaytlar (PDF) ↗</a></span>
+  </div>
+  <h1>Algoritma Karmaşıklığı, Polinom İndirgeme ve NP-Tamlık</h1>
+  <p class="lead">Problem ve algoritma ayrımı, $P$ ile $NP$ sınıfları, polinom zamanlı indirgeme ($Y \le_p X$), $\text{HamiltonianCycle} \le_p \text{LongestPath}$ ve $\text{3SAT} \le_p \text{CLIQUE}$ ispatı.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="p-ve-np" data-min="5">
+  <h2>$P$ ve $NP$ Sınıfları (Slayt 103–107)</h2>
+  <p>Bir <strong>problem</strong> ile onu çözen <strong>algoritma</strong> farklı şeylerdir (aynı MST problemi için Kruskal ve Prim farklı algoritmalardır). Girdi boyutu $n$ büyüdüğünde çalışma süresi $O(n^c)$ gibi bir polinomla sınırlı olan karar problemleri <strong>$P$ (Polynomial time)</strong> sınıfındadır — örneğin BFS, Dijkstra, MST, Max-Flow, Euler döngüsü ve 2-renklendirme $P$'dedir.</p>
+
+  <div class="box box--rule"><span class="box__label">$NP$ ve $NP$-Tamlık (NP-Completeness)</span>
+    <ul>
+      <li><strong>$NP$ (Non-deterministic Polynomial):</strong> Bir aday çözüm (sertifika) verildiğinde, bu çözümün geçerli olup olmadığını <strong>polinom zamanda doğrulayabildiğimiz</strong> karar problemleridir. Örneğin bir düğüm sırasının Hamilton döngüsü olup olmadığını $O(n)$ sürede kontrol edebiliriz; dolayısıyla $\text{HamiltonianCycle} \in NP$.</li>
+      <li>Her $P$ problemi otomatik olarak $NP$'dedir ($P \subseteq NP$). $P = NP$ olup olmadığı bilgisayar biliminin 1 milyon dolarlık açık sorusudur.</li>
+      <li><strong>$NP$-Tam (NP-Complete):</strong> Hem $X \in NP$ olan hem de $NP$'deki <em>her</em> $Y$ probleminin polinom zamanda indirgenebildiği ($Y \le_p X$) en zor problemlerdir. Herhangi bir $NP$-tam problem için polinom algoritma bulunursa $P = NP$ olur!</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lsec" id="polinom-indirgeme" data-min="6">
+  <h2>Polinom Zamanlı İndirgeme ($Y \le_p X$)</h2>
+  <p>Bir $Y$ probleminin her girdisini polinom sürede bir $X$ girdisine dönüştürüp, $X$'in cevabından $Y$'nin cevabını elde edebiliyorsak "$Y$, $X$'e polinom zamanda indirgenebilir" deriz ve $Y \le_p X$ (slaytlarda $X \ge_p Y$) yazarız (Slayt 105). Bunun anlamı şudur: <strong>$X$, en az $Y$ kadar zordur!</strong></p>
+  <ul>
+    <li>$Y \le_p X$ ve $X \in P \implies Y \in P$.</li>
+    <li>$Y \le_p X$ ve $Y \notin P$ (veya $Y$ $NP$-tam) $\implies X \notin P$ ($X$ de $NP$-zordur).</li>
+  </ul>
+
+  <div class="box box--example"><span class="box__label">Örnek İndirgeme (Slayt 105) · $\text{HamiltonianCycle} \le_p \text{LongestPath}$</span>
+    <p><code>LongestPath(u, v, w, N)</code> problemi, ağırlıklı grafta $u$'dan $v$'ye uzunluğu $\ge N$ olan basit bir yol olup olmadığını sorar. Bir graf $G$'nin Hamilton döngüsü olup olmadığını buna indirgemek için: tüm kenarlara ağırlık $1$ ver, herhangi bir $e = (u, v) \in E$ kenarını seç ve <code>LongestPath(u, v, 1, n - 1)</code> sorusunu sor. $u$'dan $v$'ye $n-1$ kenarlı basit yol varsa $e$ kenarıyla kapatınca Hamilton döngüsü oluşur! (Bunu $u$'nun her komşusu için deneyerek kesin sonuca ulaşırız.) Dolayısıyla <code>LongestPath</code> en az <code>HamiltonianCycle</code> kadar zordur!</p>
+  </div>
+
+  <div class="quiz" id="cse222-np-q1">
+    <p class="quiz__q">$Y$ probleminin $NP$-tam olduğunu biliyorsun. Yeni bir $X \in NP$ probleminin de $NP$-tam olduğunu kanıtlamak için hangi yönde polinom indirgeme kurmalısın?</p>
+    <button class="quiz__opt" data-correct>$Y \le_p X$ (bilinen $NP$-tam $Y$'yi yeni $X$'e indirge)<span class="why">$Y \le_p X$, "$X$ en az $Y$ kadar zordur" demektir. $Y$ tüm $NP$'yi temsil ettiğinden $X$ de $NP$-zor ve $X \in NP$ olduğu için $NP$-tam olur!</span></button>
+    <button class="quiz__opt">$X \le_p Y$ (yeni $X$'i bilinen $Y$'ye indirge)<span class="why">Ters yön! $X \le_p Y$ yalnızca "$X$, $Y$'den daha zor değildir" der — $P$'deki kolay bir problem bile $Y$'ye indirgenebilir!</span></button>
+    <button class="quiz__opt">$X$'i $P$'deki bir probleme indirge<span class="why">$X \le_p P$ göstermek $X$'in kolay ($X \in P$) olduğunu kanıtlar, $NP$-tam olduğunu değil.</span></button>
+  </div>
+  <div class="box box--intuition"><span class="box__label">Sezgi</span><p>X için hazır bir çözücün olduğunu düşün. Y girdisini eşdeğer bir X girdisine hızlıca çevirebiliyorsan aynı çözücüyle Y’yi de çözebilirsin. Okun yönünü bu çağrı belirler.</p></div>
+</section>
+
+<section class="lsec" id="3sat-to-clique" data-min="6">
+  <h2>Klasik İspat (Slayt 108): $\text{3SAT} \le_p \text{CLIQUE}$</h2>
+  <p><code>3SAT</code> (her tümcesinde 3 literal bulunan Boole formülünün sağlanabilirliği) bilinen ilk $NP$-tam problemlerdendir. <code>CLIQUE(G, k)</code> ise bir $G$ grafında $k$ boyutlu bir tam altgraf ($K_k$) olup olmadığını sorar. Slayt 108'deki ispat <code>CLIQUE</code>'in $NP$-tam olduğunu şöyle gösterir:</p>
+  <ol>
+    <li><strong>$NP$'de oluşu:</strong> $k$ düğümlü bir aday altküme verilirse her çift arasında kenar olup olmadığını $O(k^2)$ sürede kontrol edebiliriz.</li>
+    <li><strong>Graf inşası ($k$ tümceli 3SAT formülü için):</strong>
+      <ul>
+        <li>Her tümcedeki her literal için bir düğüm oluştur (toplam $3k$ düğüm, $k$ grup).</li>
+        <li>Aynı tümcenin içindeki düğümler arasına kenar <strong>koyma</strong>.</li>
+        <li>Farklı tümcelerdeki iki düğüm arasına, biri diğerinin değili değilse (yani $X_i$ ile $\overline{X_i}$ çelişmiyorsa) kenar <strong>koy</strong>.</li>
+      </ul>
+    </li>
+    <li><strong>Denklik:</strong> Formül sağlanabilirdir $\Longleftrightarrow$ her tümceden en az bir doğru literal seçilebilir $\Longleftrightarrow$ birbirleriyle çelişmeyen ve farklı tümcelerden gelen $k$ düğüm, yani $G$'de <strong>$k$ boyutlu bir klik ($K_k$)</strong> vardır!</li>
+  </ol>
+
+  <div class="box box--trap"><span class="box__label">İnşa detayı · Neden aynı tümce içinde kenar yok?</span>
+    <p>Aynı tümceden iki düğümü birden seçmemizi engellemek için! Böylece $k$ boyutlu bir klik mecburen $k$ farklı tümcenin <strong>her birinden tam 1 literal</strong> seçmek zorunda kalır; çelişen literaller ($X_i$ ve $\overline{X_i}$) arasında da kenar olmadığı için seçilen $k$ literal aynı anda <code>True</code> yapılabilir.</p>
+  </div>
+
+  <div class="quiz" id="cse222-np-q2">
+    <p class="quiz__q">$\text{3SAT} \le_p \text{CLIQUE}$ indirgemesinde $4$ tümceli (her tümcede 3 literal) bir 3SAT formülü için oluşturulan grafta kaç düğüm olur ve hangi boyutta klik ($k$) aranır?</p>
+    <button class="quiz__opt">4 düğüm, $k = 3$<span class="why">Her tümcedeki 3 literal için ayrı düğüm oluşturulur; 4 tümce için toplam $4 \times 3 = 12$ düğüm vardır.</span></button>
+    <button class="quiz__opt" data-correct>12 düğüm, $k = 4$<span class="why">4 tümce $\times$ 3 literal = 12 düğüm; her tümceden çelişkisiz 1 literal seçmek tam olarak $k = 4$ boyutlu bir klik ($K_4$) aramaktır.</span></button>
+    <button class="quiz__opt">12 düğüm, $k = 3$<span class="why">$k = 3$ yalnızca 3 tümceyi karşılar, 4. tümce sağlanmamış kalabilir.</span></button>
+    <button class="quiz__opt">7 düğüm, $k = 4$<span class="why">Düğüm sayısı $3 + 4$ değil $3 \times 4 = 12$'dir.</span></button>
+  </div>
+</section>
+
+</article>

@@ -1,0 +1,202 @@
+<style>
+.gc-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.gc-wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:6px 0}
+.gc-panel{flex:1;min-width:210px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--paper);font-size:.9rem}
+.gc-chip{display:inline-block;padding:2px 8px;border-radius:8px;font-weight:700;font-size:.82rem;margin:2px;border:1.5px solid var(--border-strong)}
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Slayt 93–102 · <a href="https://github.com/AkdenizOS/CSE-222-Discrete-Mathematics-II/blob/main/resources/slides/graphs-allslides.pdf" target="_blank" rel="noopener noreferrer">İngilizce slaytlar (PDF) ↗</a></span>
+  </div>
+  <h1>Graf Renklendirme, GreedyColor ve Kromatik Polinom</h1>
+  <p class="lead">Kromatik sayı $\chi(G)$ sınırları, <code>GreedyColor</code> algoritmasında düğüm sıralamasının etkisi, düzlemsel graflarda 6/4 renk teoremi, silme–büzme ile kromatik polinom $p_G(k)$ ve bağımsız kümeler.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="kromatik-sayi-sinirlar" data-min="5">
+  <h2>Kromatik Sayı $\chi(G)$ ve Temel Üst Sınırlar</h2>
+  <p>Bir <strong>$k$-renklendirme ($k$-coloring)</strong>, her komşu düğüm çiftine farklı renk veren bir $f: V \to \{1, \dots, k\}$ atamasıdır: $(u, v) \in E \implies f(u) \ne f(v)$. Bunun mümkün olduğu en küçük $k$'ya grafın <strong>kromatik sayısı (chromatic number) $\chi(G)$</strong> denir (Slayt 94–96).</p>
+  <ul>
+    <li><strong>Bipartite graf / çift döngü $C_{2k}$ / ağaç ($n \ge 2$):</strong> $\chi(G) = 2$.</li>
+    <li><strong>Tek döngü $C_{2k+1}$ / Petersen grafı:</strong> $\chi(G) = 3$.</li>
+    <li><strong>Tam graf (Clique) $K_n$:</strong> $\chi(K_n) = n$ (dolayısıyla en büyük klik boyutu $\omega(G)$ her zaman alt sınırdır: $\chi(G) \ge \omega(G)$).</li>
+    <li><strong>Düzlemsel graf:</strong> Dört Renk Teoremi (Appel–Haken 1976) gereği $\chi(G) \le 4$.</li>
+  </ul>
+
+  <div class="box box--rule"><span class="box__label">Kromatik Sayı Üst Sınırları (Slayt 96)</span>
+    <ul>
+      <li><strong>Basit sınır:</strong> $\Delta(G) = \max_{v \in V} d(v)$ olmak üzere $\chi(G) \le \Delta(G) + 1$.</li>
+      <li><strong>Brooks Teoremi (1941):</strong> Bağlantılı bir graf $K_n$ veya tek döngü değilse $\chi(G) \le \Delta(G)$.</li>
+      <li><strong>Kenar sınırı:</strong> $m = |E|$ için her renk çifti arasında en az bir kenar gerektiğinden $\binom{\chi}{2} \le m \implies \chi(G) \le \frac{1}{2} + \sqrt{2m + \frac{1}{4}}$.</li>
+    </ul>
+  </div>
+
+  <div data-exam-ref="fin-2024-p6"></div>
+  <div class="box box--intuition"><span class="box__label">Sezgi</span><p>Aynı saatte yapılamayan sınavları kenarla bağla. Her renk bir zaman dilimini gösterir. Bir üçgen varsa bu üç sınav için en az üç ayrı dilim gerekir.</p></div>
+</section>
+
+<section class="lsec" id="greedy-color" data-min="6">
+  <h2><code>GreedyColor(G)</code> ve Düğüm Sıralaması Tuzağı (Slayt 97)</h2>
+  <p><code>GreedyColor</code> algoritması düğümleri verilen bir $v_1, v_2, \dots, v_n$ sırasıyla gezer ve her düğüme, daha önce boyanmış komşularında kullanılmayan <strong>en küçük renk numarasını</strong> verir. Bu yöntem 2024 Final P5'te doğrudan sorulmuştur.</p>
+  <p><strong>Kritik nokta:</strong> Kullanılan renk sayısı seçilen düğüm sırasına feci biçimde bağlıdır! Slayt 97'deki iki parçalı taç grafında ($\chi = 2$) düğümleri parça parça sıraya koyarsan <strong>2 renk</strong>, fakat $\{u_1, v_1, u_2, v_2, u_3, v_3, u_4, v_4\}$ biçiminde çapraz sıraya koyarsan tam <strong>4 renk</strong> harcarsın! Aşağıdaki adımlayıcıda iki sırayı canlı karşılaştır:</p>
+  <div id="greedy-stepper"></div>
+  <div class="box box--trap"><span class="box__label">Dikkat</span><p>A–B–C–D yolunda A, D, B, C sırası sırasıyla 1, 1, 2, 3 renklerini verir. Oysa yol boyunca ilerlersen 1, 2, 1, 2 yeter. Açgözlü algoritmanın sonucu kromatik sayıdan büyük olabilir.</p></div>
+</section>
+
+<section class="lsec" id="alti-renk-ispati" data-min="4">
+  <h2>Düzlemsel Graflar için 6-Renk Teoremi İspatı (Slayt 98)</h2>
+  <p>4-Renk Teoreminin ispatı bilgisayar desteklidir ama <strong>6-Renk Teoremini</strong> 4 satırda tümevarımla kanıtlayabiliriz:</p>
+  <ol>
+    <li>Her basit düzlemsel grafta $e \le 3n - 6$ olduğu için ortalama derece $\frac{2e}{n} \le 6 - \frac{12}{n} &lt; 6$.</li>
+    <li>Dolayısıyla derecesi $d(v) \le 5$ olan en az bir $v$ düğümü mutlaka vardır.</li>
+    <li>Tümevarım hipoteziyle $G - v$ düzlemsel grafını $6$ renkle boya.</li>
+    <li>$v$'nin en fazla $5$ komşusu olduğundan $6$ renkten en az biri boştadır; o rengi $v$'ye ver! $\blacksquare$</li>
+  </ol>
+</section>
+
+<section class="lsec" id="kromatik-polinom" data-min="7">
+  <h2>Kromatik Polinom $p_G(k)$ ve Silme–Büzme Özdeşliği (Slayt 99–100)</h2>
+  <p>Bir grafın <strong>kromatik polinomu (chromatic polynomial) $p_G(k)$</strong>, o grafın $k$ farklı renkle <strong>kaç farklı geçerli biçimde boyanabileceğini</strong> veren polinomdur. Dolayısıyla $\chi(G) = \min\{k \in \mathbb{Z}^+ : p_G(k) &gt; 0\}$ olur.</p>
+  <ul>
+    <li><strong>Kenarsız graf ($n$ izole düğüm):</strong> $p_{\overline{K_n}}(k) = k^n$.</li>
+    <li><strong>$n$ düğümlü herhangi bir ağaç $T_n$:</strong> $p_{T_n}(k) = k(k - 1)^{n - 1}$.</li>
+    <li><strong>Tam graf $K_n$:</strong> $p_{K_n}(k) = k(k-1)(k-2)\cdots(k-n+1)$.</li>
+  </ul>
+
+  <div class="box box--rule"><span class="box__label">Silme–Büzme Teoremi (Deletion–Contraction, Slayt 99)</span>
+    <p>$G$'nin herhangi bir kenarı $e = (u, v) \in E$ için:</p>
+    $$p_G(k) = p_{G - e}(k) - p_{G \circ e}(k)$$
+    <p>Burada $G - e$ kenarı silinmiş graf, $G \circ e$ ise $u$ ve $v$ uçlarının tek düğümde birleştirildiği (büzülmüş) graftır! Sezgi: $G - e$ boyamalarının toplamı = ($u, v$ farklı renkli olanlar, yani $G$) $+$ ($u, v$ aynı renkli olanlar, yani $G \circ e$).</p>
+  </div>
+
+  <div class="box box--example"><span class="box__label">Hızlı örnek · 4-döngü $C_4$ kromatik polinomu</span>
+    <p>Bir kenar silinirse $P_4$ (ağaç): $p_{P_4}(k) = k(k-1)^3$. Kenar büzülürse $C_3 = K_3$: $p_{K_3}(k) = k(k-1)(k-2)$.</p>
+    $$p_{C_4}(k) = k(k-1)^3 - k(k-1)(k-2) = k(k-1)(k^2 - 3k + 3)$$
+    <p>Kontrol: $k=2$ için $2 \cdot 1 \cdot (4 - 6 + 3) = 2$ (iki renkli $C_4$ için tam 2 boyama vardır!).</p>
+  </div>
+
+  <div data-exam-ref="fin-2024-p7"></div>
+
+  <div class="quiz" id="cse222-col-q1">
+    <p class="quiz__q">5 düğümlü herhangi bir ağacın ($T_5$) $k = 3$ renkle kaç farklı geçerli boyaması vardır?</p>
+    <button class="quiz__opt">24<span class="why">$3 \cdot 2^3 = 24$ değeri 4 düğümlü bir ağaç ($T_4$) içindir.</span></button>
+    <button class="quiz__opt" data-correct>48<span class="why">Ağaç kromatik polinomu $p_{T_n}(k) = k(k-1)^{n-1}$'dir. $n=5, k=3$ için $3 \cdot 2^4 = 3 \cdot 16 = 48$.</span></button>
+    <button class="quiz__opt">120<span class="why">$5! = 120$ düğüm permütasyonu sayısıdır; boyama sayısı değildir.</span></button>
+    <button class="quiz__opt">243<span class="why">$3^5 = 243$ hiç kenarı olmayan 5 düğümlü graf içindir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="bagimsiz-kumeler" data-min="4">
+  <h2>Bağımsız (Kararlı) Kümeler — Independent / Stable Sets</h2>
+  <p>İçinde hiçbir kenar bulunmayan düğüm alt kümesine <strong>bağımsız / kararlı küme (independent / stable set)</strong> denir; en büyüğünün boyutuna <strong>bağımsızlık sayısı $\alpha(G)$</strong> denir (Slayt 101–102). Bir $k$-renklendirmede aynı renge boyanan düğümler aralarında kenar olmadığı için birer bağımsız kümedir. Her renk sınıfı en fazla $\alpha(G)$ düğüm alabileceğinden:</p>
+  $$\chi(G) \cdot \alpha(G) \ge n \quad \Longleftrightarrow \quad \chi(G) \ge \left\lceil \frac{n}{\alpha(G)} \right\rceil$$
+
+  <div class="quiz" id="cse222-col-q2">
+    <p class="quiz__q">12 düğümlü bir grafın en büyük bağımsız kümesi $\alpha(G) = 3$ boyutundadır. Bu grafın kromatik sayısı $\chi(G)$ en az kaç olabilir?</p>
+    <button class="quiz__opt">3<span class="why">3 renkle her renk sınıfına en fazla 3 düğüm koyabilirsin: $3 \times 3 = 9 &lt; 12$, yetmez!</span></button>
+    <button class="quiz__opt" data-correct>4<span class="why">$\chi(G) \ge \lceil n / \alpha(G) \rceil = \lceil 12 / 3 \rceil = 4$.</span></button>
+    <button class="quiz__opt">6<span class="why">4 renk yeterlidir (örneğin 3 adet ayrık $K_4$ grafında $n=12, \alpha=3, \chi=4$).</span></button>
+    <button class="quiz__opt">9<span class="why">$12 - 3 = 9$ formülü doğru değildir; bölüm alınır.</span></button>
+  </div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  // Crown bipartite graph from Slide 97: u1..u4 on top, v1..v4 on bottom; edge (ui, vj) for all i != j
+  const nodes = ["u1","u2","u3","u4","v1","v2","v3","v4"];
+  const pos = {
+    u1:[55,42], u2:[145,42], u3:[235,42], u4:[325,42],
+    v1:[55,152], v2:[145,152], v3:[235,152], v4:[325,152]
+  };
+  const adj = {};
+  nodes.forEach(n => adj[n] = []);
+  for (let i = 1; i <= 4; i++) {
+    for (let j = 1; j <= 4; j++) {
+      if (i !== j) { adj["u"+i].push("v"+j); adj["v"+j].push("u"+i); }
+    }
+  }
+  const palette = [
+    null,
+    { name: "1: Mavi", bg: "var(--info-bg)", fg: "var(--info)" },
+    { name: "2: Kırmızı", bg: "var(--bad-bg)", fg: "var(--bad)" },
+    { name: "3: Sarı", bg: "var(--warn-bg)", fg: "var(--warn)" },
+    { name: "4: Yeşil", bg: "var(--ok-bg)", fg: "var(--ok)" }
+  ];
+
+  function buildFrames(order, label) {
+    const col = {};
+    const frames = [];
+    frames.push({
+      order, col: {}, cur: null, maxC: 0, label,
+      caption: `<strong>${label}:</strong> Sıra = <code>[${order.join(", ")}]</code>. Bu graf iki parçalıdır ($\\chi(G) = 2$).`
+    });
+    for (let step = 0; step < order.length; step++) {
+      const v = order[step];
+      const used = new Set(adj[v].map(nb => col[nb]).filter(Boolean));
+      let c = 1;
+      while (used.has(c)) c++;
+      col[v] = c;
+      const maxC = Math.max(...Object.values(col));
+      const usedStr = used.size ? [...used].sort().join(", ") : "yok";
+      frames.push({
+        order, col: { ...col }, cur: v, maxC, label,
+        caption: `<strong>Adım ${step+1} (<code>${v}</code>):</strong> Boyalı komşu renkleri: {${usedStr}} → en küçük boş renk <strong>${palette[c].name}</strong>. Kullanılan renk sayısı: <strong>${maxC}</strong>.`
+      });
+    }
+    return frames;
+  }
+
+  const badOrder = ["u1","v1","u2","v2","u3","v3","u4","v4"];
+  const goodOrder = ["u1","u2","u3","u4","v1","v2","v3","v4"];
+  const allFrames = [
+    ...buildFrames(badOrder, "Kötü Sıra (Slayt 97 tuzağı)"),
+    ...buildFrames(goodOrder, "İyi Sıra (Parça parça)")
+  ];
+
+  const el = document.getElementById("greedy-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "GreedyColor(G) — Aynı İki Parçalı Grafta 4 Renk vs. 2 Renk",
+      frames: allFrames,
+      render(f, idx, stage) {
+        const edgeSvg = [];
+        for (let i = 1; i <= 4; i++) {
+          for (let j = 1; j <= 4; j++) {
+            if (i === j) continue;
+            const [x1,y1] = pos["u"+i], [x2,y2] = pos["v"+j];
+            const hi = f.cur === "u"+i || f.cur === "v"+j;
+            edgeSvg.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${hi ? "var(--blue-500)" : "var(--ink-200)"}" stroke-width="${hi ? 2.2 : 1.4}"/>`);
+          }
+        }
+        const nodeSvg = nodes.map(n => {
+          const [x,y] = pos[n];
+          const c = f.col[n];
+          const fill = c ? palette[c].bg : "var(--paper)";
+          const stroke = n === f.cur ? "var(--orange-600)" : (c ? palette[c].fg : "var(--border-strong)");
+          const sw = n === f.cur ? 3.5 : 2.2;
+          return `<circle cx="${x}" cy="${y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>` +
+            `<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${c ? palette[c].fg : "var(--fg)"}">${n}${c ? ":"+c : ""}</text>`;
+        }).join("");
+        const orderChips = f.order.map(n => {
+          const c = f.col[n];
+          const st = c ? `background:${palette[c].bg};color:${palette[c].fg};border-color:${palette[c].fg}` : `background:var(--bg);color:var(--fg-subtle)`;
+          return `<span class="gc-chip" style="${st}">${n}${c ? "→"+c : ""}</span>`;
+        }).join("");
+        stage.innerHTML = `<div class="gc-wrap">
+          <svg viewBox="0 0 380 194" width="380" height="194" style="max-width:100%;height:auto">${edgeSvg.join("")}${nodeSvg}</svg>
+          <div class="gc-panel">
+            <div><strong>Senaryo:</strong> ${f.label}</div>
+            <div style="margin-top:4px"><strong>Şu ana kadar kullanılan renk:</strong> ${f.maxC} (gerçek $\\chi(G) = 2$)</div>
+            <div style="margin-top:6px">${orderChips}</div>
+          </div>
+        </div>`;
+      }
+    });
+  }
+})();
+</script>
